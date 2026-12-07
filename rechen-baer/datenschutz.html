@@ -1,97 +1,74 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rechen-Bär – Datenschutz / Privacy</title>
-<meta name="description" content="networks-studio – Business Solutions: automatische Dokumentenverarbeitung, KI-Lösungen und Web-Apps für Luftfahrt, Industrie und Rettungsdienst.">
-<link rel="icon" href="../favicon.png" type="image/png">
+<meta name="description" content="Spielend rechnen lernen mit dem Bären – ohne Werbung, ohne Internet.">
+<meta name="theme-color" content="#DDF1FF">
+<link rel="icon" href="icon.png" type="image/png">
 <style>
-:root{--navy:#333F50;--navy2:#29323F;--ink:#2B3442;--soft:#5C6B80;--line:#E2E8F0;--tint:#F4F7FB;--accent:#4F7FAF;--blue:#739CC2}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+:root{--sky:#DDF1FF;--ink:#1F2A44;--soft:#4A5878;--orange:#FF7A45;--orange2:#D9531E;--green:#6CC46A;--green2:#9DDB88;--shadow:#B9C3D6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-a{color:var(--accent)}
-.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
-.narrow{max-width:46rem}
-.top{background:var(--navy);color:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}
-.top a:first-child{min-width:0;max-width:100%}
-.top img{display:block;height:auto;width:auto;max-height:58px;max-width:100%}
-.top nav{display:flex;gap:1.6rem;flex-wrap:wrap}
-.top nav a{color:#DCE6F2;text-decoration:none;font-weight:600;font-size:.98rem}
-.top nav a:hover{color:#fff}
-.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
-.hero .net{position:absolute;right:-10rem;top:-3rem;width:44rem;height:auto;aspect-ratio:600/480;opacity:.6;pointer-events:none}
-@media (max-width:900px){.hero .net{opacity:.25}}
-.hero .wrap{position:relative;padding-top:4.5rem;padding-bottom:5rem}
-.hero h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.12;margin:0 0 1.2rem;max-width:40rem;letter-spacing:-.01em}
-.hero p{font-size:1.18rem;color:#D3DEEB;max-width:38rem;margin:0 0 2rem}
-.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
-.btns{display:flex;gap:.9rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--blue);color:var(--navy2)}
-.btn.primary:hover{background:#8DB2D6}
-.btn.ghost{color:#fff;border:2px solid rgba(255,255,255,.35)}
-.btn.ghost:hover{border-color:#fff}
-.sec{padding:4.5rem 0}
-.sec.tint{background:var(--tint)}
-.sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem;line-height:1.2;letter-spacing:-.01em}
-.sec .intro{color:var(--soft);max-width:40rem;margin:0 0 2.5rem;font-size:1.08rem}
-.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(4,1fr)}
-.grid.three{grid-template-columns:repeat(3,1fr)}
-@media (max-width:1060px){.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:1fr}}
-@media (max-width:560px){.grid,.grid.three{grid-template-columns:1fr}}
-.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.5rem;transition:box-shadow .2s,transform .2s}
-.tile:hover{box-shadow:0 12px 30px -14px rgba(41,50,63,.35);transform:translateY(-2px)}
-.sec.tint .tile{border-color:transparent}
-.tile h3{font-size:1.1rem;margin:1rem 0 .4rem;hyphens:manual;overflow-wrap:anywhere}
-.tile p{color:var(--soft);margin:0;font-size:.98rem}
-.ico{width:48px;height:48px;border-radius:12px;background:#E6EEF7;color:var(--accent);display:grid;place-items:center}
-.ico svg{width:26px;height:26px}
-.tile.focus{background:var(--navy);color:#fff;border-color:var(--navy)}
-.tile.focus p{color:#C9D6E5}
-.tile.focus .ico{background:rgba(115,156,194,.22);color:#BFD3E8}
-.tile{position:relative}
-.badge{position:absolute;top:1.6rem;right:1.4rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--blue);color:var(--navy2);padding:.15rem .5rem;border-radius:999px;vertical-align:middle}
-.how{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
-.how h2{color:#fff}
-.how .intro{color:#C9D6E5;margin-bottom:0}
-.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:1rem}
-.steps li{counter-increment:s;position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem 1.2rem 1.1rem 4rem}
-.steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--blue);color:var(--navy2);font-weight:800;display:grid;place-items:center}
-.steps strong{display:block;margin-bottom:.2rem}
-.steps span{color:#C9D6E5;font-size:.96rem}
-@media (max-width:900px){.how-grid{grid-template-columns:1fr;gap:2rem}}
-.note{display:flex;gap:1.2rem;align-items:flex-start;margin-top:1.25rem;background:var(--tint);border-left:4px solid var(--blue);border-radius:0 16px 16px 0;padding:1.5rem 1.6rem}
-.note h3{margin:0 0 .35rem;font-size:1.1rem}
-.note p{margin:0;color:var(--soft)}
-.note .ico{flex:none}
-.mvp{display:inline-flex;align-items:center;gap:1rem;margin-top:2.2rem;padding:.9rem 1.3rem;border-radius:16px;background:rgba(115,156,194,.14);border:1px solid rgba(115,156,194,.35);color:#fff;text-decoration:none}
-.mvp b{font-size:2rem;line-height:1;color:var(--blue);white-space:nowrap}
-.mvp span{font-size:.95rem;color:#D3DEEB;line-height:1.35}
-.mvp:hover{border-color:var(--blue)}
-.flex{margin:1.6rem 0 0;padding:1rem 1.2rem;border-left:3px solid var(--blue);background:rgba(115,156,194,.1);border-radius:0 12px 12px 0;color:#D3DEEB;font-size:.98rem}
-.flex b{color:#fff;display:block;margin-bottom:.2rem}
-.fine{margin:1.4rem 0 0;color:var(--soft);font-size:.86rem}
-.sec.tint .note{background:#fff}
-.contact{background:var(--navy);color:#fff;border-radius:20px;padding:2.6rem 2.4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
-.contact h2{color:#fff;margin:0 0 .4rem}
-.contact p{color:#C9D6E5;margin:0}
-.more{color:var(--soft);font-size:.95rem;margin-top:2.5rem}
-main.doc{padding:3rem 0 4rem}
-main.doc h1{font-size:2rem;line-height:1.2;margin:0 0 1.2rem}
-main.doc h2{font-size:1.25rem;margin:2.2rem 0 .6rem}
-main.doc h3{font-size:1rem;margin:1.4rem 0 .3rem}
-p{margin:0 0 .8rem}
-nav.lang a{margin-right:1rem}
-section.lang{border-top:1px solid var(--line);margin-top:2rem}
-footer{background:var(--navy2);color:#A9B7C8;font-size:.92rem}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;padding-bottom:1.6rem}
-footer a{color:#DCE6F2;margin-left:1.4rem;text-decoration:none}
-footer a:hover{text-decoration:underline}
-@media (max-width:640px){.top nav{display:none}.hero .wrap{padding-top:3rem;padding-bottom:3.5rem}.sec{padding:3.2rem 0}.contact{padding:2rem 1.5rem}footer a{margin:0 1.2rem 0 0}}
-</style></head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bear" viewBox="0 0 120 120">
+body{margin:0;font-family:Fredoka,'Comic Sans MS',system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--sky);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.35rem;text-decoration:none}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap}
+.pill{background:#fff;border-radius:99rem;padding:.35rem 1rem;text-decoration:none;font-weight:600;box-shadow:0 .25rem 0 var(--shadow)}
+.pill[aria-current]{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #0D1424}
+.hero{position:relative;text-align:center;padding:1.5rem 0 9rem;overflow:hidden}
+.sun{position:absolute;right:6%;top:.5rem;width:8rem;height:8rem;border-radius:50%;background:#FFCB3D;box-shadow:0 0 0 1.6rem rgba(255,203,61,.18)}
+.cloud{position:absolute;background:#fff;border-radius:99rem;opacity:.9}
+.cloud.c1{left:6%;top:3rem;width:9rem;height:2.6rem}
+.cloud.c2{right:24%;top:9rem;width:6rem;height:2rem}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:9rem}
+.bubble{position:relative;display:inline-block;background:#fff;border-radius:2rem;padding:1.2rem 1.8rem;max-width:40rem;box-shadow:0 .4rem 0 #C9DCEC;margin:0 0 1.6rem}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-1rem;margin-left:-1rem;border:1rem solid transparent;border-bottom:0;border-top-color:#fff}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 .4rem;font-weight:700}
+.hero .bubble p{margin:0;font-size:1.2rem;color:var(--soft)}
+.bear{display:block;margin:0 auto 1.4rem;width:9.5rem;height:9.5rem;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.5rem) rotate(-2deg)}}
+.cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.7rem;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;font-size:1.35rem;padding:.9rem 2rem;border-radius:99rem;box-shadow:0 .45rem 0 var(--orange2)}
+.cta:active{transform:translateY(.3rem);box-shadow:0 .15rem 0 var(--orange2)}
+.cta svg{width:1.4rem;height:1.4rem}
+.intro{background:#fff;border-radius:2rem;padding:1.6rem 2rem;font-size:1.2rem;box-shadow:0 .4rem 0 #C9DCEC;margin:-3rem auto 0;position:relative;max-width:46rem;text-align:center}
+.ground{background:var(--green);padding-bottom:3rem}
+.sec{padding:2.5rem 0}
+.sec h2{font-size:1.8rem;margin:0 0 1.2rem;text-align:center;font-weight:700}
+.shots{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1.2rem}
+.shots img{flex:0 0 min(80%,34rem);width:min(80%,34rem);height:auto;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:center;border-radius:1.4rem;border:.4rem solid #fff;box-shadow:0 .4rem 0 #C9DCEC;background:#fff}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{background:#fff;border-radius:1.8rem;padding:1.4rem 1.6rem;box-shadow:0 .4rem 0 #C9DCEC}
+.card h3{display:flex;align-items:center;gap:.7rem;margin:0 0 .6rem;font-size:1.3rem;font-weight:700}
+.card h3 i{flex:0 0 2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center}
+.card h3 svg{width:1.4rem;height:1.4rem;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card ul{margin:0;padding-left:1.1rem;color:var(--soft)}
+.card li{margin:.25rem 0}
+.card p{margin:0;color:var(--soft)}
+.card.wide{grid-column:1/-1;background:#FFF6E0;box-shadow:0 .4rem 0 #EBD59F}
+.doc{background:#fff;border-radius:2rem;padding:1.6rem 2rem 2rem;box-shadow:0 .4rem 0 #C9DCEC;margin:1rem auto 3rem;max-width:48rem}
+.doc h1{font-size:1.9rem;margin:.2rem 0 1rem;line-height:1.2}
+.doc h2{font-size:1.25rem;margin:1.6rem 0 .4rem}
+.doc p{color:var(--soft)}
+.back{display:inline-block;margin-top:1rem;font-weight:600}
+footer{background:var(--green);color:#fff;padding:1.2rem 0 2rem;font-weight:600}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer .links a{margin-left:1.2rem}
+/* Sprachwahl: ohne JavaScript stehen alle Sprachen untereinander */
+html[data-l] .L{display:none}
+html[data-l=de] .L[data-l=de],html[data-l=en] .L[data-l=en],html[data-l=es] .L[data-l=es],html[data-l=it] .L[data-l=it]{display:block}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5rem;height:5rem;right:-1rem}.cloud.c2{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
+@media (prefers-reduced-motion:reduce){.bear{animation:none}html{scroll-behavior:auto}}
+</style>
+<script>(()=>{const L=["de","en","es","it"],h=document.documentElement;
+const pick=()=>{const a=location.hash.slice(1),b=(navigator.language||'de').slice(0,2);return L.includes(a)?a:L.includes(b)?b:'en'};
+const set=()=>{const l=pick();h.dataset.l=l;h.lang=l;document.querySelectorAll('.pill').forEach(p=>p.toggleAttribute('aria-current',p.hash==='#'+l));
+document.querySelectorAll('[data-href]').forEach(a=>a.href=a.dataset.href+'#'+l);const t=document.querySelector('.L[data-l='+l+'] [data-title]');if(t)document.title=t.dataset.title};
+h.dataset.l=pick();addEventListener('DOMContentLoaded',set);addEventListener('hashchange',()=>{set();scrollTo(0,0)})})();</script></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bear" viewBox="0 0 120 120">
       <circle cx="28" cy="28" r="16" fill="#C68B59"/><circle cx="28" cy="28" r="8" fill="#F2C9A0"/>
       <circle cx="92" cy="28" r="16" fill="#C68B59"/><circle cx="92" cy="28" r="8" fill="#F2C9A0"/>
       <circle cx="60" cy="64" r="44" fill="#C68B59"/>
@@ -101,14 +78,12 @@ footer a:hover{text-decoration:underline}
       <circle cx="32" cy="74" r="6" fill="#FF9AA2" opacity=".7"/><circle cx="88" cy="74" r="6" fill="#FF9AA2" opacity=".7"/>
       <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
       <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
-    </symbol></svg>
-<div class="top"><div class="wrap"><a href="../index.html"><img src="../logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="../index.html#leistungen">Leistungen</a><a href="../index.html#vorgehen">Vorgehen</a><a href="../index.html#werte">Über uns</a><a href="../index.html#kmu">Für KMU</a><a href="../index.html#branchen">Branchen</a><a href="../index.html#kontakt">Kontakt</a></nav></div></div>
-<main class="doc"><div class="wrap narrow">
-<h1>Rechen-Bär · Math Bear · Oso Matemático · Orso Matematico</h1>
-<nav class="lang"><a href="#de">Deutsch</a><a href="#en">English</a><a href="#es">Español</a><a href="#it">Italiano</a></nav>
-<section class="lang" id="de" lang="de">
-<h2>Rechen-Bär – Datenschutzerklärung</h2>
-<h3>Anbieter</h3>
+    </symbol></defs></svg>
+<div class="wrap bar"><a class="brand" href="index.html" data-href="index.html"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>Rechen-Bär</a>
+<nav class="pills"><a class="pill" href="#de" hreflang="de">Deutsch</a><a class="pill" href="#en" hreflang="en">English</a><a class="pill" href="#es" hreflang="es">Español</a><a class="pill" href="#it" hreflang="it">Italiano</a></nav></div>
+<main class="wrap"><section class="doc L" id="de" data-l="de" lang="de"><span data-title="Rechen-Bär – Datenschutzerklärung" hidden></span>
+<h1>Rechen-Bär – Datenschutzerklärung</h1>
+<h2>Anbieter</h2>
 <p>networks-studio<br>c/o Stefan Seibt<br>Muggenthaler Str. 6a<br>82152 Krailling<br>Deutschland<br>networks-studio.de<br>E-Mail: stefan.seibt@gmail.com<br>Telefon: +49 15678 639420<br>USt-IdNr.: DE244400124</p>
 <p>Verantwortlich im Sinne der DSGVO ist der oben genannte Anbieter.</p>
 <p>Rechen-Bär erhebt keine personenbezogenen Daten und überträgt nichts an uns oder an Dritte. Die App hat keine Internet-Berechtigung, enthält keine Werbung, kein Tracking und keine Analyse-Werkzeuge und braucht kein Konto.</p>
@@ -119,10 +94,11 @@ footer a:hover{text-decoration:underline}
 <p>Kauf (nur in der Version aus Google Play): Der Kauf wird vollständig über Google Play abgewickelt, es gilt die Datenschutzerklärung von Google. Wir erhalten nur die für Abrechnung und Steuer nötigen Bestellangaben (z. B. Bestellnummer und Land), keine Zahlungsdaten.</p>
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, sich bei einer Aufsichtsbehörde zu beschweren, z. B. beim Bayerischen Landesamt für Datenschutzaufsicht. Da alle Daten auf deinem Gerät bleiben, liegen bei uns keine Daten zu deiner Person vor.</p>
 <p>Stand: Dezember 2026</p>
+<a class="back" href="index.html#de">← Zur App-Seite</a>
 </section>
-<section class="lang" id="en" lang="en">
-<h2>Math Bear – Privacy policy</h2>
-<h3>Provider</h3>
+<section class="doc L" id="en" data-l="en" lang="en"><span data-title="Math Bear – Privacy policy" hidden></span>
+<h1>Math Bear – Privacy policy</h1>
+<h2>Provider</h2>
 <p>networks-studio<br>c/o Stefan Seibt<br>Muggenthaler Str. 6a<br>82152 Krailling<br>Deutschland<br>networks-studio.de<br>Email: stefan.seibt@gmail.com<br>Phone: +49 15678 639420<br>VAT ID: DE244400124</p>
 <p>The controller within the meaning of the GDPR is the provider named above.</p>
 <p>Math Bear collects no personal data and transmits nothing to us or to third parties. The app has no internet permission, contains no ads, no tracking and no analytics, and needs no account.</p>
@@ -133,10 +109,11 @@ footer a:hover{text-decoration:underline}
 <p>Purchase (only in the version from Google Play): the purchase is handled entirely by Google Play, and Google’s privacy policy applies. We only receive the order details needed for accounting and tax (e.g. order number and country), no payment data.</p>
 <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with a supervisory authority, e.g. the Bavarian Data Protection Authority (BayLDA). Since all data stays on your device, we hold no data about you.</p>
 <p>Last updated: December 2026</p>
+<a class="back" href="index.html#en">← Back to the app page</a>
 </section>
-<section class="lang" id="es" lang="es">
-<h2>Oso Matemático – Política de privacidad</h2>
-<h3>Proveedor</h3>
+<section class="doc L" id="es" data-l="es" lang="es"><span data-title="Oso Matemático – Política de privacidad" hidden></span>
+<h1>Oso Matemático – Política de privacidad</h1>
+<h2>Proveedor</h2>
 <p>networks-studio<br>c/o Stefan Seibt<br>Muggenthaler Str. 6a<br>82152 Krailling<br>Deutschland<br>networks-studio.de<br>Correo electrónico: stefan.seibt@gmail.com<br>Teléfono: +49 15678 639420<br>NIF-IVA: DE244400124</p>
 <p>El responsable del tratamiento en el sentido del RGPD es el proveedor indicado arriba.</p>
 <p>Oso Matemático no recoge datos personales ni transmite nada a nosotros ni a terceros. La app no tiene permiso de Internet, no contiene anuncios, ni seguimiento, ni herramientas de análisis, y no necesita ninguna cuenta.</p>
@@ -147,10 +124,11 @@ footer a:hover{text-decoration:underline}
 <p>Compra (solo en la versión de Google Play): la compra se gestiona íntegramente a través de Google Play y se aplica la política de privacidad de Google. Solo recibimos los datos del pedido necesarios para la contabilidad y los impuestos (p. ej., número de pedido y país), ningún dato de pago.</p>
 <p>Tienes derecho de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición, así como a presentar una reclamación ante una autoridad de control, p. ej., la autoridad de protección de datos de Baviera (BayLDA). Como todos los datos se quedan en tu dispositivo, no tenemos datos sobre ti.</p>
 <p>Última actualización: diciembre de 2026</p>
+<a class="back" href="index.html#es">← Volver a la app</a>
 </section>
-<section class="lang" id="it" lang="it">
-<h2>Orso Matematico – Informativa sulla privacy</h2>
-<h3>Fornitore</h3>
+<section class="doc L" id="it" data-l="it" lang="it"><span data-title="Orso Matematico – Informativa sulla privacy" hidden></span>
+<h1>Orso Matematico – Informativa sulla privacy</h1>
+<h2>Fornitore</h2>
 <p>networks-studio<br>c/o Stefan Seibt<br>Muggenthaler Str. 6a<br>82152 Krailling<br>Deutschland<br>networks-studio.de<br>E-mail: stefan.seibt@gmail.com<br>Telefono: +49 15678 639420<br>Partita IVA: DE244400124</p>
 <p>Il titolare del trattamento ai sensi del GDPR è il fornitore indicato sopra.</p>
 <p>Orso Matematico non raccoglie dati personali e non trasmette nulla a noi o a terzi. L’app non ha il permesso Internet, non contiene pubblicità, tracciamento o strumenti di analisi e non richiede alcun account.</p>
@@ -161,6 +139,8 @@ footer a:hover{text-decoration:underline}
 <p>Acquisto (solo nella versione di Google Play): l’acquisto è gestito interamente da Google Play e si applica l’informativa sulla privacy di Google. Riceviamo solo i dati dell’ordine necessari per contabilità e fisco (ad es. numero d’ordine e paese), nessun dato di pagamento.</p>
 <p>Hai diritto di accesso, rettifica, cancellazione, limitazione del trattamento, portabilità e opposizione, nonché il diritto di proporre reclamo a un’autorità di controllo, ad es. l’autorità per la protezione dei dati della Baviera (BayLDA). Poiché tutti i dati restano sul tuo dispositivo, non deteniamo dati che ti riguardano.</p>
 <p>Ultimo aggiornamento: dicembre 2026</p>
-</section></div></main>
-<footer><div class="wrap"><span>© 2026 networks-studio · Krailling</span><span><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></span></div></footer>
+<a class="back" href="index.html#it">← Torna alla pagina dell'app</a>
+</section></main>
+<footer><div class="wrap"><span><span class="L" data-l="de">Entwickelt von <a href="../index.html">networks-studio</a></span><span class="L" data-l="en">Made by <a href="../index.html">networks-studio</a></span><span class="L" data-l="es">Desarrollado por <a href="../index.html">networks-studio</a></span><span class="L" data-l="it">Sviluppato da <a href="../index.html">networks-studio</a></span></span>
+<span class="links"><span class="L" data-l="de"><a href="datenschutz.html#de">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="mailto:stefan.seibt@gmail.com">Kontakt</a></span><span class="L" data-l="en"><a href="datenschutz.html#en">Privacy</a><a href="../impressum.html">Legal notice</a><a href="mailto:stefan.seibt@gmail.com">Contact</a></span><span class="L" data-l="es"><a href="datenschutz.html#es">Privacidad</a><a href="../impressum.html">Aviso legal</a><a href="mailto:stefan.seibt@gmail.com">Contacto</a></span><span class="L" data-l="it"><a href="datenschutz.html#it">Privacy</a><a href="../impressum.html">Note legali</a><a href="mailto:stefan.seibt@gmail.com">Contatto</a></span></span></div></footer>
 </body></html>

@@ -1,97 +1,74 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rechen-Bär – networks-studio</title>
-<meta name="description" content="networks-studio – Business Solutions: automatische Dokumentenverarbeitung, KI-Lösungen und Web-Apps für Luftfahrt, Industrie und Rettungsdienst.">
-<link rel="icon" href="../favicon.png" type="image/png">
+<title>Rechen-Bär: Rechnen für Kinder</title>
+<meta name="description" content="Spielend rechnen lernen mit dem Bären – ohne Werbung, ohne Internet.">
+<meta name="theme-color" content="#DDF1FF">
+<link rel="icon" href="icon.png" type="image/png">
 <style>
-:root{--navy:#333F50;--navy2:#29323F;--ink:#2B3442;--soft:#5C6B80;--line:#E2E8F0;--tint:#F4F7FB;--accent:#4F7FAF;--blue:#739CC2}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+:root{--sky:#DDF1FF;--ink:#1F2A44;--soft:#4A5878;--orange:#FF7A45;--orange2:#D9531E;--green:#6CC46A;--green2:#9DDB88;--shadow:#B9C3D6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-a{color:var(--accent)}
-.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
-.narrow{max-width:46rem}
-.top{background:var(--navy);color:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}
-.top a:first-child{min-width:0;max-width:100%}
-.top img{display:block;height:auto;width:auto;max-height:58px;max-width:100%}
-.top nav{display:flex;gap:1.6rem;flex-wrap:wrap}
-.top nav a{color:#DCE6F2;text-decoration:none;font-weight:600;font-size:.98rem}
-.top nav a:hover{color:#fff}
-.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
-.hero .net{position:absolute;right:-10rem;top:-3rem;width:44rem;height:auto;aspect-ratio:600/480;opacity:.6;pointer-events:none}
-@media (max-width:900px){.hero .net{opacity:.25}}
-.hero .wrap{position:relative;padding-top:4.5rem;padding-bottom:5rem}
-.hero h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.12;margin:0 0 1.2rem;max-width:40rem;letter-spacing:-.01em}
-.hero p{font-size:1.18rem;color:#D3DEEB;max-width:38rem;margin:0 0 2rem}
-.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
-.btns{display:flex;gap:.9rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--blue);color:var(--navy2)}
-.btn.primary:hover{background:#8DB2D6}
-.btn.ghost{color:#fff;border:2px solid rgba(255,255,255,.35)}
-.btn.ghost:hover{border-color:#fff}
-.sec{padding:4.5rem 0}
-.sec.tint{background:var(--tint)}
-.sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem;line-height:1.2;letter-spacing:-.01em}
-.sec .intro{color:var(--soft);max-width:40rem;margin:0 0 2.5rem;font-size:1.08rem}
-.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(4,1fr)}
-.grid.three{grid-template-columns:repeat(3,1fr)}
-@media (max-width:1060px){.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:1fr}}
-@media (max-width:560px){.grid,.grid.three{grid-template-columns:1fr}}
-.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.5rem;transition:box-shadow .2s,transform .2s}
-.tile:hover{box-shadow:0 12px 30px -14px rgba(41,50,63,.35);transform:translateY(-2px)}
-.sec.tint .tile{border-color:transparent}
-.tile h3{font-size:1.1rem;margin:1rem 0 .4rem;hyphens:manual;overflow-wrap:anywhere}
-.tile p{color:var(--soft);margin:0;font-size:.98rem}
-.ico{width:48px;height:48px;border-radius:12px;background:#E6EEF7;color:var(--accent);display:grid;place-items:center}
-.ico svg{width:26px;height:26px}
-.tile.focus{background:var(--navy);color:#fff;border-color:var(--navy)}
-.tile.focus p{color:#C9D6E5}
-.tile.focus .ico{background:rgba(115,156,194,.22);color:#BFD3E8}
-.tile{position:relative}
-.badge{position:absolute;top:1.6rem;right:1.4rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--blue);color:var(--navy2);padding:.15rem .5rem;border-radius:999px;vertical-align:middle}
-.how{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
-.how h2{color:#fff}
-.how .intro{color:#C9D6E5;margin-bottom:0}
-.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:1rem}
-.steps li{counter-increment:s;position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem 1.2rem 1.1rem 4rem}
-.steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--blue);color:var(--navy2);font-weight:800;display:grid;place-items:center}
-.steps strong{display:block;margin-bottom:.2rem}
-.steps span{color:#C9D6E5;font-size:.96rem}
-@media (max-width:900px){.how-grid{grid-template-columns:1fr;gap:2rem}}
-.note{display:flex;gap:1.2rem;align-items:flex-start;margin-top:1.25rem;background:var(--tint);border-left:4px solid var(--blue);border-radius:0 16px 16px 0;padding:1.5rem 1.6rem}
-.note h3{margin:0 0 .35rem;font-size:1.1rem}
-.note p{margin:0;color:var(--soft)}
-.note .ico{flex:none}
-.mvp{display:inline-flex;align-items:center;gap:1rem;margin-top:2.2rem;padding:.9rem 1.3rem;border-radius:16px;background:rgba(115,156,194,.14);border:1px solid rgba(115,156,194,.35);color:#fff;text-decoration:none}
-.mvp b{font-size:2rem;line-height:1;color:var(--blue);white-space:nowrap}
-.mvp span{font-size:.95rem;color:#D3DEEB;line-height:1.35}
-.mvp:hover{border-color:var(--blue)}
-.flex{margin:1.6rem 0 0;padding:1rem 1.2rem;border-left:3px solid var(--blue);background:rgba(115,156,194,.1);border-radius:0 12px 12px 0;color:#D3DEEB;font-size:.98rem}
-.flex b{color:#fff;display:block;margin-bottom:.2rem}
-.fine{margin:1.4rem 0 0;color:var(--soft);font-size:.86rem}
-.sec.tint .note{background:#fff}
-.contact{background:var(--navy);color:#fff;border-radius:20px;padding:2.6rem 2.4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
-.contact h2{color:#fff;margin:0 0 .4rem}
-.contact p{color:#C9D6E5;margin:0}
-.more{color:var(--soft);font-size:.95rem;margin-top:2.5rem}
-main.doc{padding:3rem 0 4rem}
-main.doc h1{font-size:2rem;line-height:1.2;margin:0 0 1.2rem}
-main.doc h2{font-size:1.25rem;margin:2.2rem 0 .6rem}
-main.doc h3{font-size:1rem;margin:1.4rem 0 .3rem}
-p{margin:0 0 .8rem}
-nav.lang a{margin-right:1rem}
-section.lang{border-top:1px solid var(--line);margin-top:2rem}
-footer{background:var(--navy2);color:#A9B7C8;font-size:.92rem}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;padding-bottom:1.6rem}
-footer a{color:#DCE6F2;margin-left:1.4rem;text-decoration:none}
-footer a:hover{text-decoration:underline}
-@media (max-width:640px){.top nav{display:none}.hero .wrap{padding-top:3rem;padding-bottom:3.5rem}.sec{padding:3.2rem 0}.contact{padding:2rem 1.5rem}footer a{margin:0 1.2rem 0 0}}
-</style></head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bear" viewBox="0 0 120 120">
+body{margin:0;font-family:Fredoka,'Comic Sans MS',system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--sky);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.35rem;text-decoration:none}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap}
+.pill{background:#fff;border-radius:99rem;padding:.35rem 1rem;text-decoration:none;font-weight:600;box-shadow:0 .25rem 0 var(--shadow)}
+.pill[aria-current]{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #0D1424}
+.hero{position:relative;text-align:center;padding:1.5rem 0 9rem;overflow:hidden}
+.sun{position:absolute;right:6%;top:.5rem;width:8rem;height:8rem;border-radius:50%;background:#FFCB3D;box-shadow:0 0 0 1.6rem rgba(255,203,61,.18)}
+.cloud{position:absolute;background:#fff;border-radius:99rem;opacity:.9}
+.cloud.c1{left:6%;top:3rem;width:9rem;height:2.6rem}
+.cloud.c2{right:24%;top:9rem;width:6rem;height:2rem}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:9rem}
+.bubble{position:relative;display:inline-block;background:#fff;border-radius:2rem;padding:1.2rem 1.8rem;max-width:40rem;box-shadow:0 .4rem 0 #C9DCEC;margin:0 0 1.6rem}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-1rem;margin-left:-1rem;border:1rem solid transparent;border-bottom:0;border-top-color:#fff}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 .4rem;font-weight:700}
+.hero .bubble p{margin:0;font-size:1.2rem;color:var(--soft)}
+.bear{display:block;margin:0 auto 1.4rem;width:9.5rem;height:9.5rem;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.5rem) rotate(-2deg)}}
+.cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.7rem;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;font-size:1.35rem;padding:.9rem 2rem;border-radius:99rem;box-shadow:0 .45rem 0 var(--orange2)}
+.cta:active{transform:translateY(.3rem);box-shadow:0 .15rem 0 var(--orange2)}
+.cta svg{width:1.4rem;height:1.4rem}
+.intro{background:#fff;border-radius:2rem;padding:1.6rem 2rem;font-size:1.2rem;box-shadow:0 .4rem 0 #C9DCEC;margin:-3rem auto 0;position:relative;max-width:46rem;text-align:center}
+.ground{background:var(--green);padding-bottom:3rem}
+.sec{padding:2.5rem 0}
+.sec h2{font-size:1.8rem;margin:0 0 1.2rem;text-align:center;font-weight:700}
+.shots{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1.2rem}
+.shots img{flex:0 0 min(80%,34rem);width:min(80%,34rem);height:auto;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:center;border-radius:1.4rem;border:.4rem solid #fff;box-shadow:0 .4rem 0 #C9DCEC;background:#fff}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{background:#fff;border-radius:1.8rem;padding:1.4rem 1.6rem;box-shadow:0 .4rem 0 #C9DCEC}
+.card h3{display:flex;align-items:center;gap:.7rem;margin:0 0 .6rem;font-size:1.3rem;font-weight:700}
+.card h3 i{flex:0 0 2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center}
+.card h3 svg{width:1.4rem;height:1.4rem;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card ul{margin:0;padding-left:1.1rem;color:var(--soft)}
+.card li{margin:.25rem 0}
+.card p{margin:0;color:var(--soft)}
+.card.wide{grid-column:1/-1;background:#FFF6E0;box-shadow:0 .4rem 0 #EBD59F}
+.doc{background:#fff;border-radius:2rem;padding:1.6rem 2rem 2rem;box-shadow:0 .4rem 0 #C9DCEC;margin:1rem auto 3rem;max-width:48rem}
+.doc h1{font-size:1.9rem;margin:.2rem 0 1rem;line-height:1.2}
+.doc h2{font-size:1.25rem;margin:1.6rem 0 .4rem}
+.doc p{color:var(--soft)}
+.back{display:inline-block;margin-top:1rem;font-weight:600}
+footer{background:var(--green);color:#fff;padding:1.2rem 0 2rem;font-weight:600}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer .links a{margin-left:1.2rem}
+/* Sprachwahl: ohne JavaScript stehen alle Sprachen untereinander */
+html[data-l] .L{display:none}
+html[data-l=de] .L[data-l=de],html[data-l=en] .L[data-l=en],html[data-l=es] .L[data-l=es],html[data-l=it] .L[data-l=it]{display:block}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5rem;height:5rem;right:-1rem}.cloud.c2{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
+@media (prefers-reduced-motion:reduce){.bear{animation:none}html{scroll-behavior:auto}}
+</style>
+<script>(()=>{const L=["de","en","es","it"],h=document.documentElement;
+const pick=()=>{const a=location.hash.slice(1),b=(navigator.language||'de').slice(0,2);return L.includes(a)?a:L.includes(b)?b:'en'};
+const set=()=>{const l=pick();h.dataset.l=l;h.lang=l;document.querySelectorAll('.pill').forEach(p=>p.toggleAttribute('aria-current',p.hash==='#'+l));
+document.querySelectorAll('[data-href]').forEach(a=>a.href=a.dataset.href+'#'+l);const t=document.querySelector('.L[data-l='+l+'] [data-title]');if(t)document.title=t.dataset.title};
+h.dataset.l=pick();addEventListener('DOMContentLoaded',set);addEventListener('hashchange',()=>{set();scrollTo(0,0)})})();</script></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bear" viewBox="0 0 120 120">
       <circle cx="28" cy="28" r="16" fill="#C68B59"/><circle cx="28" cy="28" r="8" fill="#F2C9A0"/>
       <circle cx="92" cy="28" r="16" fill="#C68B59"/><circle cx="92" cy="28" r="8" fill="#F2C9A0"/>
       <circle cx="60" cy="64" r="44" fill="#C68B59"/>
@@ -101,30 +78,97 @@ footer a:hover{text-decoration:underline}
       <circle cx="32" cy="74" r="6" fill="#FF9AA2" opacity=".7"/><circle cx="88" cy="74" r="6" fill="#FF9AA2" opacity=".7"/>
       <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
       <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
-    </symbol></svg>
-<div class="top"><div class="wrap"><a href="../index.html"><img src="../logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="../index.html#leistungen">Leistungen</a><a href="../index.html#vorgehen">Vorgehen</a><a href="../index.html#werte">Über uns</a><a href="../index.html#kmu">Für KMU</a><a href="../index.html#branchen">Branchen</a><a href="../index.html#kontakt">Kontakt</a></nav></div></div>
-<main class="doc"><div class="wrap narrow">
-<h1><svg width="56" height="56" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg> Rechen-Bär: Rechnen für Kinder</h1>
-<nav class="lang"><a href="#de">Deutsch</a><a href="#en">English</a><a href="#es">Español</a><a href="#it">Italiano</a></nav>
-<section class="lang" id="de" lang="de">
-<h2>Rechen-Bär</h2>
-<p>Spielend rechnen lernen mit dem Bären – ohne Werbung, ohne Internet.</p>
-<p><a href="datenschutz.html#de">Datenschutz</a></p>
-</section>
-<section class="lang" id="en" lang="en">
-<h2>Math Bear</h2>
-<p>Kids learn numbers and math with a friendly bear – no ads, works offline.</p>
-<p><a href="datenschutz.html#en">Privacy</a></p>
-</section>
-<section class="lang" id="es" lang="es">
-<h2>Oso Matemático</h2>
-<p>Aprende a contar y hacer cuentas con un oso simpático, sin anuncios.</p>
-<p><a href="datenschutz.html#es">Privacidad</a></p>
-</section>
-<section class="lang" id="it" lang="it">
-<h2>Orso Matematico</h2>
-<p>Impara a contare e fare i conti con un orso simpatico, senza pubblicità.</p>
-<p><a href="datenschutz.html#it">Privacy</a></p>
-</section></div></main>
-<footer><div class="wrap"><span>© 2026 networks-studio · Krailling</span><span><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></span></div></footer>
+    </symbol></defs></svg>
+<div class="wrap bar"><a class="brand" href="index.html" data-href="index.html"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>Rechen-Bär</a>
+<nav class="pills"><a class="pill" href="#de" hreflang="de">Deutsch</a><a class="pill" href="#en" hreflang="en">English</a><a class="pill" href="#es" hreflang="es">Español</a><a class="pill" href="#it" hreflang="it">Italiano</a></nav></div>
+<div class="L" data-l="de" lang="de"><span data-title="Rechen-Bär: Rechnen für Kinder" hidden></span>
+<section class="hero"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="wrap"><div class="bubble"><h1>Rechen-Bär</h1><p>Spielend rechnen lernen mit dem Bären – ohne Werbung, ohne Internet.</p></div>
+<svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
+<a class="cta" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#fff"/></svg>Bei Google Play laden</a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="ground"><div class="wrap"><p class="intro">Rechen-Bär macht Kindern zwischen 3 und 8 Jahren Lust auf Zahlen. Ein freundlicher Bär liest jede Aufgabe vor, lobt, tröstet und erklärt – so kann auch ein Kind, das noch nicht lesen kann, ganz allein spielen.</p></div></div>
+<section class="sec"><div class="wrap"><h2>So sieht es aus</h2>
+<div class="shots"><img src="img/de-1-start.jpg" width="1200" height="750" loading="eager" alt="Bildschirmfoto 1"><img src="img/de-2-task.jpg" width="1200" height="750" loading="lazy" alt="Bildschirmfoto 2"><img src="img/de-3-explain.jpg" width="1200" height="750" loading="lazy" alt="Bildschirmfoto 3"><img src="img/de-5-album.jpg" width="1200" height="750" loading="lazy" alt="Bildschirmfoto 4"><img src="img/de-6-honey.jpg" width="1200" height="750" loading="lazy" alt="Bildschirmfoto 5"></div></div></section>
+<section class="sec"><div class="wrap"><div class="cards">
+<div class="card"><h3><i style="background:#FF7A45"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></i>Spielen und Lernen</h3>
+<ul><li>Plus, Minus, Mal und Geteilt – jeweils in 5 Stufen, vom ersten „1 + 1“ bis zum ganzen Einmaleins</li><li>Zahlen ordnen: vorwärts und rückwärts zählen</li><li>Zuordnen: Wie viele sind es? Mengenbild und Zahl verbinden</li><li>Bei einer falschen Antwort zeigt der Bär es mit einer kleinen Animation: Äpfel im Korb, wegfliegende Luftballons, Kekse auf Tellern, eine Torte für mehrere Bären</li><li>Antworten durch kurzes Halten – versehentliches Antippen zählt nicht</li></ul></div>
+<div class="card"><h3><i style="background:#6CC46A"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></i>Belohnungen, die motivieren</h3>
+<ul><li>Sterne für jede richtige Antwort</li><li>Ein Sticker-Album mit 56 Stickern auf vier Seiten: Tierfreunde, Im Meer, Unterwegs und Im Wald</li><li>Der Honigtopf: ein Wochenziel, das sich mit jeder Runde füllt – auf Wunsch mit einer Belohnung, die Sie selbst festlegen</li><li>Der Startbildschirm wechselt mit den Jahreszeiten, mit leisen Naturgeräuschen</li></ul></div>
+<div class="card"><h3><i style="background:#9B7BEA"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 15c2.8-.6 6 .8 6 4.5"/></svg></i>Für Eltern</h3>
+<ul><li>Geschützter Elternbereich (Bildschirmsperre des Geräts oder Rechenaufgabe für Erwachsene)</li><li>Schwierigkeit automatisch nach Alter oder selbst einstellen</li><li>Spielzeit pro Tag begrenzen, Zeit pro Aufgabe, Anzahl der Aufgaben</li><li>Statistik: was gut klappt, was noch geübt wird, mit Vorschlägen für die passende Stufe</li><li>Spielstand auf ein anderes Gerät übertragen – per Datei, z. B. über Ihr Google Drive</li><li>Deutsch, Englisch, Spanisch und Italienisch</li></ul></div>
+<div class="card"><h3><i style="background:#4FA3E0"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Sicher und werbefrei</h3>
+<ul><li>Keine Werbung, kein Tracking, kein Konto</li><li>Die App hat keine Internet-Berechtigung und sammelt keine Daten. Alles bleibt auf dem Gerät.</li><li>Die Sprachausgabe nutzt die Stimme Ihres Geräts</li></ul></div>
+<div class="card wide"><h3><i style="background:#F2B33D"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Kostenlos testen</h3>
+<p>Spielen Sie kostenlos bis zum ersten erreichten Wochenziel. Danach schalten Sie das ganze Spiel mit einem einmaligen Kauf frei – ohne Abo, für immer.</p></div>
+</div>
+<p style="text-align:center;margin:2.2rem 0 0"><a class="cta" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#fff"/></svg>Bei Google Play laden</a></p></div></section>
+</div>
+<div class="L" data-l="en" lang="en"><span data-title="Math Bear: Math for Kids" hidden></span>
+<section class="hero"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="wrap"><div class="bubble"><h1>Math Bear</h1><p>Kids learn numbers and math with a friendly bear – no ads, works offline.</p></div>
+<svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
+<a class="cta" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#fff"/></svg>Get it on Google Play</a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="ground"><div class="wrap"><p class="intro">Math Bear gets children aged 3 to 8 excited about numbers. A friendly bear reads every task aloud, cheers, comforts and explains – so even a child who can't read yet can play all alone.</p></div></div>
+<section class="sec"><div class="wrap"><h2>Take a look</h2>
+<div class="shots"><img src="img/en-1-start.jpg" width="1200" height="750" loading="eager" alt="Screenshot 1"><img src="img/en-2-task.jpg" width="1200" height="750" loading="lazy" alt="Screenshot 2"><img src="img/en-3-explain.jpg" width="1200" height="750" loading="lazy" alt="Screenshot 3"><img src="img/en-5-album.jpg" width="1200" height="750" loading="lazy" alt="Screenshot 4"><img src="img/en-6-honey.jpg" width="1200" height="750" loading="lazy" alt="Screenshot 5"></div></div></section>
+<section class="sec"><div class="wrap"><div class="cards">
+<div class="card"><h3><i style="background:#FF7A45"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></i>Play and learn</h3>
+<ul><li>Addition, subtraction, multiplication and division – each in 5 levels, from the very first &quot;1 + 1&quot; to the full times tables</li><li>Ordering: counting forwards and backwards</li><li>Matching: How many are there? Connect the picture with the number</li><li>After a wrong answer, the bear shows how it works with a little animation: apples in a basket, balloons flying away, cookies on plates, a cake shared among bears</li><li>Answer by holding briefly – accidental taps don't count</li></ul></div>
+<div class="card"><h3><i style="background:#6CC46A"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></i>Rewards that motivate</h3>
+<ul><li>Stars for every correct answer</li><li>A sticker album with 56 stickers on four pages: Animal Friends, Under the Sea, On the Move and In the Woods</li><li>The honey pot: a weekly goal that fills up with every round – with a reward you choose, if you like</li><li>The start screen changes with the seasons, with gentle nature sounds</li></ul></div>
+<div class="card"><h3><i style="background:#9B7BEA"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 15c2.8-.6 6 .8 6 4.5"/></svg></i>For parents</h3>
+<ul><li>Protected parents' area (your device's screen lock or a math question for grown-ups)</li><li>Difficulty set automatically by age, or choose it yourself</li><li>Daily play time limit, time per task, number of tasks</li><li>Statistics: what's going well, what still needs practice, with suggestions for the right level</li><li>Move progress to another device – as a file, e.g. via your Google Drive</li><li>English, German, Spanish and Italian</li></ul></div>
+<div class="card"><h3><i style="background:#4FA3E0"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Safe and ad-free</h3>
+<ul><li>No ads, no tracking, no account</li><li>The app has no internet permission and collects no data. Everything stays on the device.</li><li>Speech uses your device's own voice</li></ul></div>
+<div class="card wide"><h3><i style="background:#F2B33D"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Try it for free</h3>
+<p>Play for free until the first weekly goal is reached. Then unlock the whole game with a single one-time purchase – no subscription, forever.</p></div>
+</div>
+<p style="text-align:center;margin:2.2rem 0 0"><a class="cta" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#fff"/></svg>Get it on Google Play</a></p></div></section>
+</div>
+<div class="L" data-l="es" lang="es"><span data-title="Oso Matemático para niños" hidden></span>
+<section class="hero"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="wrap"><div class="bubble"><h1>Oso Matemático</h1><p>Aprende a contar y hacer cuentas con un oso simpático, sin anuncios.</p></div>
+<svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
+<a class="cta" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=es"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#fff"/></svg>Disponible en Google Play</a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="ground"><div class="wrap"><p class="intro">Oso Matemático despierta en niños y niñas de 3 a 8 años las ganas de jugar con los números. Un oso simpático lee cada ejercicio en voz alta, anima, consuela y explica, así que incluso quien aún no sabe leer puede jugar solo.</p></div></div>
+<section class="sec"><div class="wrap"><h2>Así se ve</h2>
+<div class="shots"><img src="img/es-1-start.jpg" width="1200" height="750" loading="eager" alt="Captura de pantalla 1"><img src="img/es-2-task.jpg" width="1200" height="750" loading="lazy" alt="Captura de pantalla 2"><img src="img/es-3-explain.jpg" width="1200" height="750" loading="lazy" alt="Captura de pantalla 3"><img src="img/es-5-album.jpg" width="1200" height="750" loading="lazy" alt="Captura de pantalla 4"><img src="img/es-6-honey.jpg" width="1200" height="750" loading="lazy" alt="Captura de pantalla 5"></div></div></section>
+<section class="sec"><div class="wrap"><div class="cards">
+<div class="card"><h3><i style="background:#FF7A45"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></i>Jugar y aprender</h3>
+<ul><li>Sumar, restar, multiplicar y dividir, cada una en 5 niveles: desde el primer «1 + 1» hasta todas las tablas de multiplicar</li><li>Ordenar: contar hacia delante y hacia atrás</li><li>Emparejar: ¿cuántos hay? Une el dibujo con el número</li><li>Tras una respuesta incorrecta, el oso lo explica con una pequeña animación: manzanas en una cesta, globos que se van volando, galletas en platos, una tarta para repartir entre osos</li><li>Se responde manteniendo pulsado un momento: los toques por error no cuentan</li></ul></div>
+<div class="card"><h3><i style="background:#6CC46A"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></i>Recompensas que motivan</h3>
+<ul><li>Estrellas por cada respuesta correcta</li><li>Un álbum con 56 pegatinas en cuatro páginas: Amigos animales, En el mar, De viaje y En el bosque</li><li>El tarro de miel: un objetivo semanal que se llena con cada ronda, si quieres con un premio que eliges tú</li><li>La pantalla de inicio cambia con las estaciones, con suaves sonidos de la naturaleza</li></ul></div>
+<div class="card"><h3><i style="background:#9B7BEA"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 15c2.8-.6 6 .8 6 4.5"/></svg></i>Para padres y madres</h3>
+<ul><li>Zona de padres protegida (bloqueo de pantalla del dispositivo o una cuenta para adultos)</li><li>Dificultad automática según la edad o ajustada a mano</li><li>Tiempo de juego diario, tiempo por ejercicio y número de ejercicios</li><li>Estadísticas: qué sale bien, qué hay que practicar, con sugerencias del nivel adecuado</li><li>Pasar el progreso a otro dispositivo mediante un archivo, por ejemplo con tu Google Drive</li><li>Español, inglés, alemán e italiano</li></ul></div>
+<div class="card"><h3><i style="background:#4FA3E0"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Segura y sin anuncios</h3>
+<ul><li>Sin anuncios, sin seguimiento, sin cuenta</li><li>La app no tiene permiso de Internet y no recoge datos. Todo se queda en el dispositivo.</li><li>La voz es la del propio dispositivo</li></ul></div>
+<div class="card wide"><h3><i style="background:#F2B33D"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Pruébala gratis</h3>
+<p>Juega gratis hasta alcanzar el primer objetivo semanal. Después desbloquea el juego completo con una única compra, sin suscripción y para siempre.</p></div>
+</div>
+<p style="text-align:center;margin:2.2rem 0 0"><a class="cta" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=es"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#fff"/></svg>Disponible en Google Play</a></p></div></section>
+</div>
+<div class="L" data-l="it" lang="it"><span data-title="Orso Matematico per bambini" hidden></span>
+<section class="hero"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="wrap"><div class="bubble"><h1>Orso Matematico</h1><p>Impara a contare e fare i conti con un orso simpatico, senza pubblicità.</p></div>
+<svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
+<a class="cta" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#fff"/></svg>Disponibile su Google Play</a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="ground"><div class="wrap"><p class="intro">Orso Matematico fa venire voglia di numeri a bambine e bambini dai 3 agli 8 anni. Un orso simpatico legge ad alta voce ogni esercizio, incoraggia, consola e spiega: così anche chi non sa ancora leggere può giocare da solo.</p></div></div>
+<section class="sec"><div class="wrap"><h2>Ecco come appare</h2>
+<div class="shots"><img src="img/it-1-start.jpg" width="1200" height="750" loading="eager" alt="Schermata 1"><img src="img/it-2-task.jpg" width="1200" height="750" loading="lazy" alt="Schermata 2"><img src="img/it-3-explain.jpg" width="1200" height="750" loading="lazy" alt="Schermata 3"><img src="img/it-5-album.jpg" width="1200" height="750" loading="lazy" alt="Schermata 4"><img src="img/it-6-honey.jpg" width="1200" height="750" loading="lazy" alt="Schermata 5"></div></div></section>
+<section class="sec"><div class="wrap"><div class="cards">
+<div class="card"><h3><i style="background:#FF7A45"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></i>Giocare e imparare</h3>
+<ul><li>Addizione, sottrazione, moltiplicazione e divisione, ognuna in 5 livelli: dal primo «1 + 1» a tutte le tabelline</li><li>Ordinare: contare in avanti e all'indietro</li><li>Abbinare: quanti sono? Collega il disegno al numero</li><li>Dopo una risposta sbagliata l'orso lo spiega con una piccola animazione: mele nel cestino, palloncini che volano via, biscotti nei piatti, una torta da dividere tra gli orsi</li><li>Si risponde tenendo premuto un attimo: i tocchi per sbaglio non contano</li></ul></div>
+<div class="card"><h3><i style="background:#6CC46A"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></i>Premi che motivano</h3>
+<ul><li>Stelle per ogni risposta giusta</li><li>Un album con 56 adesivi su quattro pagine: Amici animali, Nel mare, In viaggio e Nel bosco</li><li>Il vasetto di miele: un obiettivo settimanale che si riempie a ogni partita, se vuoi con un premio scelto da te</li><li>La schermata iniziale cambia con le stagioni, con lievi suoni della natura</li></ul></div>
+<div class="card"><h3><i style="background:#9B7BEA"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 15c2.8-.6 6 .8 6 4.5"/></svg></i>Per i genitori</h3>
+<ul><li>Area genitori protetta (blocco schermo del dispositivo o un calcolo per adulti)</li><li>Difficoltà automatica in base all'età o impostata a mano</li><li>Tempo di gioco giornaliero, tempo per esercizio e numero di esercizi</li><li>Statistiche: cosa riesce bene, cosa va ancora esercitato, con suggerimenti sul livello giusto</li><li>Trasferire i progressi su un altro dispositivo tramite un file, ad esempio con il tuo Google Drive</li><li>Italiano, inglese, tedesco e spagnolo</li></ul></div>
+<div class="card"><h3><i style="background:#4FA3E0"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Sicura e senza pubblicità</h3>
+<ul><li>Niente pubblicità, niente tracciamento, nessun account</li><li>L'app non ha il permesso Internet e non raccoglie dati. Tutto resta sul dispositivo.</li><li>La voce è quella del tuo dispositivo</li></ul></div>
+<div class="card wide"><h3><i style="background:#F2B33D"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Provala gratis</h3>
+<p>Gioca gratis fino al primo obiettivo settimanale raggiunto. Poi sblocca il gioco completo con un unico acquisto, senza abbonamento e per sempre.</p></div>
+</div>
+<p style="text-align:center;margin:2.2rem 0 0"><a class="cta" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#fff"/></svg>Disponibile su Google Play</a></p></div></section>
+</div><div style="height:3rem"></div>
+<footer><div class="wrap"><span><span class="L" data-l="de">Entwickelt von <a href="../index.html">networks-studio</a></span><span class="L" data-l="en">Made by <a href="../index.html">networks-studio</a></span><span class="L" data-l="es">Desarrollado por <a href="../index.html">networks-studio</a></span><span class="L" data-l="it">Sviluppato da <a href="../index.html">networks-studio</a></span></span>
+<span class="links"><span class="L" data-l="de"><a href="datenschutz.html#de">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="mailto:stefan.seibt@gmail.com">Kontakt</a></span><span class="L" data-l="en"><a href="datenschutz.html#en">Privacy</a><a href="../impressum.html">Legal notice</a><a href="mailto:stefan.seibt@gmail.com">Contact</a></span><span class="L" data-l="es"><a href="datenschutz.html#es">Privacidad</a><a href="../impressum.html">Aviso legal</a><a href="mailto:stefan.seibt@gmail.com">Contacto</a></span><span class="L" data-l="it"><a href="datenschutz.html#it">Privacy</a><a href="../impressum.html">Note legali</a><a href="mailto:stefan.seibt@gmail.com">Contatto</a></span></span></div></footer>
 </body></html>
