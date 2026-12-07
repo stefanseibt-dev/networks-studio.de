@@ -34,7 +34,7 @@ a{color:var(--accent)}
 .btn.ghost:hover{border-color:#fff}
 .sec{padding:4.5rem 0}
 .sec.tint{background:var(--tint)}
-.sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem;letter-spacing:-.01em}
+.sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem;line-height:1.2;letter-spacing:-.01em}
 .sec .intro{color:var(--soft);max-width:40rem;margin:0 0 2.5rem;font-size:1.08rem}
 .grid{display:grid;gap:1.25rem;grid-template-columns:repeat(4,1fr)}
 .grid.three{grid-template-columns:repeat(3,1fr)}
@@ -52,6 +52,16 @@ a{color:var(--accent)}
 .tile.focus .ico{background:rgba(115,156,194,.22);color:#BFD3E8}
 .tile{position:relative}
 .badge{position:absolute;top:1.6rem;right:1.4rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--blue);color:var(--navy2);padding:.15rem .5rem;border-radius:999px;vertical-align:middle}
+.how{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
+.how h2{color:#fff}
+.how .intro{color:#C9D6E5;margin-bottom:0}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:1rem}
+.steps li{counter-increment:s;position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem 1.2rem 1.1rem 4rem}
+.steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--blue);color:var(--navy2);font-weight:800;display:grid;place-items:center}
+.steps strong{display:block;margin-bottom:.2rem}
+.steps span{color:#C9D6E5;font-size:.96rem}
+@media (max-width:900px){.how-grid{grid-template-columns:1fr;gap:2rem}}
 .contact{background:var(--navy);color:#fff;border-radius:20px;padding:2.6rem 2.4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
 .contact h2{color:#fff;margin:0 0 .4rem}
 .contact p{color:#C9D6E5;margin:0}
@@ -80,7 +90,7 @@ footer a:hover{text-decoration:underline}
       <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
       <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
     </symbol></svg>
-<div class="top"><div class="wrap"><a href="index.html"><img src="logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="index.html#leistungen">Leistungen</a><a href="index.html#werte">Über uns</a><a href="index.html#branchen">Branchen</a><a href="index.html#kontakt">Kontakt</a></nav></div></div>
+<div class="top"><div class="wrap"><a href="index.html"><img src="logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="index.html#leistungen">Leistungen</a><a href="index.html#vorgehen">Vorgehen</a><a href="index.html#werte">Über uns</a><a href="index.html#branchen">Branchen</a><a href="index.html#kontakt">Kontakt</a></nav></div></div>
 
 <section class="hero"><svg class="net" viewBox="0 0 600 480" aria-hidden="true"><path d="M294 269L336 234M294 269L328 159M294 269L362 193M294 269L247 327M294 269L297 211M294 269L270 211M146 213L141 323M146 213L72 213M146 213L113 201M146 213L129 189M47 422L30 451M47 422L48 445M47 422L142 357M246 137L328 159M246 137L270 43M246 137L297 211M246 137L270 211M246 137L265 43M246 137L281 60M394 37L403 135M394 37L392 65M394 37L442 128M394 37L281 60M141 323L247 327M141 323L142 357M141 323L162 368M336 234L403 135M336 234L328 159M336 234L362 193M336 234L297 211M336 234L270 211M30 451L48 445M72 213L113 201M72 213L14 155M72 213L129 189M72 213L4 173M113 201L14 155M113 201L129 189M113 201L4 173M403 135L328 159M403 135L464 169M403 135L362 193M403 135L392 65M403 135L442 128M591 214L530 226M591 214L573 156M328 159L362 193M328 159L392 65M328 159L297 211M328 159L270 211M328 159L442 128M328 159L281 60M464 169L530 226M464 169L362 193M464 169L573 156M464 169L442 128M530 226L573 156M530 226L448 307M362 193L297 211M362 193L270 211M362 193L442 128M392 65L442 128M392 65L281 60M270 43L265 43M270 43L281 60M247 327L270 211M247 327L142 357M247 327L162 368M247 327L274 419M297 211L270 211M142 357L162 368M14 155L129 189M14 155L4 173M265 43L281 60" stroke="#739CC2" stroke-opacity=".35" stroke-width="1.2" fill="none"/><circle cx="294" cy="269" r="2.8" fill="#739CC2" fill-opacity="0.55"/><circle cx="146" cy="213" r="5.5" fill="#739CC2" fill-opacity="0.75"/><circle cx="47" cy="422" r="6.1" fill="#739CC2" fill-opacity="0.79"/><circle cx="246" cy="137" r="7.5" fill="#739CC2" fill-opacity="0.88"/><circle cx="394" cy="37" r="5.5" fill="#739CC2" fill-opacity="0.74"/><circle cx="141" cy="323" r="3.1" fill="#739CC2" fill-opacity="0.57"/><circle cx="336" cy="234" r="3.2" fill="#739CC2" fill-opacity="0.58"/><circle cx="30" cy="451" r="8.8" fill="#739CC2" fill-opacity="0.98"/><circle cx="72" cy="213" r="8.7" fill="#739CC2" fill-opacity="0.97"/><circle cx="113" cy="201" r="5.9" fill="#739CC2" fill-opacity="0.77"/><circle cx="403" cy="135" r="3.2" fill="#739CC2" fill-opacity="0.58"/><circle cx="591" cy="214" r="3.6" fill="#739CC2" fill-opacity="0.61"/><circle cx="328" cy="159" r="3.1" fill="#739CC2" fill-opacity="0.57"/><circle cx="464" cy="169" r="4.5" fill="#739CC2" fill-opacity="0.67"/><circle cx="48" cy="445" r="3.7" fill="#739CC2" fill-opacity="0.61"/><circle cx="530" cy="226" r="3.7" fill="#739CC2" fill-opacity="0.61"/><circle cx="362" cy="193" r="7.3" fill="#739CC2" fill-opacity="0.87"/><circle cx="392" cy="65" r="3.6" fill="#739CC2" fill-opacity="0.60"/><circle cx="270" cy="43" r="2.3" fill="#739CC2" fill-opacity="0.52"/><circle cx="247" cy="327" r="6.5" fill="#739CC2" fill-opacity="0.82"/><circle cx="573" cy="156" r="5.1" fill="#739CC2" fill-opacity="0.71"/><circle cx="297" cy="211" r="7.9" fill="#739CC2" fill-opacity="0.91"/><circle cx="270" cy="211" r="3.8" fill="#739CC2" fill-opacity="0.62"/><circle cx="142" cy="357" r="2.9" fill="#739CC2" fill-opacity="0.56"/><circle cx="162" cy="368" r="8.0" fill="#739CC2" fill-opacity="0.92"/><circle cx="581" cy="445" r="8.0" fill="#739CC2" fill-opacity="0.92"/><circle cx="448" cy="307" r="5.9" fill="#739CC2" fill-opacity="0.77"/><circle cx="14" cy="155" r="4.5" fill="#739CC2" fill-opacity="0.67"/><circle cx="129" cy="189" r="6.8" fill="#739CC2" fill-opacity="0.84"/><circle cx="442" cy="128" r="8.7" fill="#739CC2" fill-opacity="0.97"/><circle cx="4" cy="173" r="6.1" fill="#739CC2" fill-opacity="0.79"/><circle cx="265" cy="43" r="8.9" fill="#739CC2" fill-opacity="0.99"/><circle cx="274" cy="419" r="6.1" fill="#739CC2" fill-opacity="0.79"/><circle cx="281" cy="60" r="7.6" fill="#739CC2" fill-opacity="0.89"/></svg><div class="wrap">
 <span class="eyebrow">Business Solutions · Datenschutz im Fokus</span>
@@ -98,6 +108,22 @@ Luftfahrt, Industrie und Rettungsdienst, für mittelständische Betriebe ebenso 
 <div class="tile "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/><path d="M17 4.5l1.5-1.5M19.5 7H21"/></svg></div><h3>Werkzeuge für Anwender</h3><p>Anwendungen, die dein Team bei der täglichen Arbeit aktiv unterstützen, statt es aufzuhalten.</p></div>
 <div class="tile "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.2-2 2-5 2"/></svg></div><h3>KI-Lösungen</h3><p>KI dort, wo sie wirklich entlastet – zum Beispiel als Telefonassistent, der Anrufe entgegennimmt.</p></div>
 <div class="tile "><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg></div><h3>Web-Apps</h3><p>Laufen im Browser auf PC, Tablet und Smartphone – ohne Installation, immer aktuell. Bei Bedarf auch im App-Store.</p></div>
+</div>
+</div></section>
+
+<section class="sec how" id="vorgehen"><div class="wrap">
+<div class="how-grid">
+<div>
+<span class="eyebrow">So arbeiten wir</span>
+<h2>Wir schauen genau hin – direkt vor Ort</h2>
+<p class="intro">Der dokumentierte Prozess ist oft nicht der, der im Alltag wirklich gelebt wird. Deshalb analysieren
+wir die Abläufe im Detail direkt bei dir vor Ort und setzen auf das, was die Anwender wirklich brauchen.</p>
+</div>
+<ol class="steps">
+<li><strong>Prozessanalyse vor Ort</strong><span>Wir begleiten die Arbeit dort, wo sie passiert, und sprechen mit den Menschen, die täglich damit arbeiten.</span></li>
+<li><strong>Entwicklung nah am Anwender</strong><span>Wir bauen die Lösung um die echten Abläufe herum und stimmen Zwischenstände früh mit dir ab.</span></li>
+<li><strong>Einführung und Begleitung</strong><span>Wir bringen die Lösung in den Alltag und bleiben auch danach ansprechbar.</span></li>
+</ol>
 </div>
 </div></section>
 

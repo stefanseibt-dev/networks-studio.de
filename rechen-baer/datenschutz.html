@@ -34,7 +34,7 @@ a{color:var(--accent)}
 .btn.ghost:hover{border-color:#fff}
 .sec{padding:4.5rem 0}
 .sec.tint{background:var(--tint)}
-.sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem;letter-spacing:-.01em}
+.sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem;line-height:1.2;letter-spacing:-.01em}
 .sec .intro{color:var(--soft);max-width:40rem;margin:0 0 2.5rem;font-size:1.08rem}
 .grid{display:grid;gap:1.25rem;grid-template-columns:repeat(4,1fr)}
 .grid.three{grid-template-columns:repeat(3,1fr)}
@@ -52,6 +52,16 @@ a{color:var(--accent)}
 .tile.focus .ico{background:rgba(115,156,194,.22);color:#BFD3E8}
 .tile{position:relative}
 .badge{position:absolute;top:1.6rem;right:1.4rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--blue);color:var(--navy2);padding:.15rem .5rem;border-radius:999px;vertical-align:middle}
+.how{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
+.how h2{color:#fff}
+.how .intro{color:#C9D6E5;margin-bottom:0}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:1rem}
+.steps li{counter-increment:s;position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem 1.2rem 1.1rem 4rem}
+.steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--blue);color:var(--navy2);font-weight:800;display:grid;place-items:center}
+.steps strong{display:block;margin-bottom:.2rem}
+.steps span{color:#C9D6E5;font-size:.96rem}
+@media (max-width:900px){.how-grid{grid-template-columns:1fr;gap:2rem}}
 .contact{background:var(--navy);color:#fff;border-radius:20px;padding:2.6rem 2.4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
 .contact h2{color:#fff;margin:0 0 .4rem}
 .contact p{color:#C9D6E5;margin:0}
@@ -80,7 +90,7 @@ footer a:hover{text-decoration:underline}
       <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
       <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
     </symbol></svg>
-<div class="top"><div class="wrap"><a href="../index.html"><img src="../logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="../index.html#leistungen">Leistungen</a><a href="../index.html#werte">Über uns</a><a href="../index.html#branchen">Branchen</a><a href="../index.html#kontakt">Kontakt</a></nav></div></div>
+<div class="top"><div class="wrap"><a href="../index.html"><img src="../logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="../index.html#leistungen">Leistungen</a><a href="../index.html#vorgehen">Vorgehen</a><a href="../index.html#werte">Über uns</a><a href="../index.html#branchen">Branchen</a><a href="../index.html#kontakt">Kontakt</a></nav></div></div>
 <main class="doc"><div class="wrap narrow">
 <h1>Rechen-Bär · Math Bear · Oso Matemático · Orso Matematico</h1>
 <nav class="lang"><a href="#de">Deutsch</a><a href="#en">English</a><a href="#es">Español</a><a href="#it">Italiano</a></nav>
