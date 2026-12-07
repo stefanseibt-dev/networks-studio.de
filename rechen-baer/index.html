@@ -1,35 +1,72 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rechen-Bär – networks-studio</title>
+<meta name="description" content="networks-studio – Business Solutions: automatische Dokumentenverarbeitung, KI-Lösungen und Web-Apps für Luftfahrt, Industrie und Rettungsdienst.">
 <link rel="icon" href="../favicon.png" type="image/png">
 <style>
-:root{--ink:#333F50;--soft:#5C6B80;--line:#E2E8F0;--bg:#fff;--tint:#F3F6FA;--accent:#4F7FAF;--blue:#739CC2}
+:root{--navy:#333F50;--navy2:#29323F;--ink:#2B3442;--soft:#5C6B80;--line:#E2E8F0;--tint:#F4F7FB;--accent:#4F7FAF;--blue:#739CC2}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
-header{margin-bottom:2.2rem}
-header img{display:block;width:100%;height:auto}
-h1{font-size:1.9rem;line-height:1.2;margin:0 0 1rem}
-h2{font-size:1.25rem;margin:2.2rem 0 .6rem}
-h3{font-size:1rem;margin:1.4rem 0 .3rem}
-p{margin:0 0 .8rem}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
 a{color:var(--accent)}
-.lead{font-size:1.15rem;color:var(--soft)}
-.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1.8rem 0 .5rem}
-.points.two{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
-.points strong{hyphens:manual;overflow-wrap:anywhere}
-.points div{border-top:3px solid var(--blue);background:var(--tint);border-radius:0 0 12px 12px;padding:1rem 1.1rem}
-.points strong{display:block;margin-bottom:.3rem}
-.points span{color:var(--soft);font-size:.96rem}
-.card{display:flex;gap:1.2rem;align-items:center;background:var(--tint);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.4rem;margin:1.5rem 0;text-decoration:none;color:inherit}
-.card:hover{border-color:var(--accent)}
-.card svg{flex:none;width:84px;height:84px}
-.card strong{font-size:1.15rem}
-.card span{display:block;color:var(--soft)}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+.narrow{max-width:46rem}
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}
+.top a:first-child{min-width:0;max-width:100%}
+.top img{display:block;height:auto;width:auto;max-height:58px;max-width:100%}
+.top nav{display:flex;gap:1.6rem;flex-wrap:wrap}
+.top nav a{color:#DCE6F2;text-decoration:none;font-weight:600;font-size:.98rem}
+.top nav a:hover{color:#fff}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
+.hero .net{position:absolute;right:-10rem;top:-3rem;width:44rem;height:auto;opacity:.5;pointer-events:none}
+@media (max-width:900px){.hero .net{opacity:.25}}
+.hero .wrap{position:relative;padding-top:4.5rem;padding-bottom:5rem}
+.hero h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.12;margin:0 0 1.2rem;max-width:40rem;letter-spacing:-.01em}
+.hero p{font-size:1.18rem;color:#D3DEEB;max-width:38rem;margin:0 0 2rem}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--blue);color:var(--navy2)}
+.btn.primary:hover{background:#8DB2D6}
+.btn.ghost{color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{border-color:#fff}
+.sec{padding:4.5rem 0}
+.sec.tint{background:var(--tint)}
+.sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem;letter-spacing:-.01em}
+.sec .intro{color:var(--soft);max-width:40rem;margin:0 0 2.5rem;font-size:1.08rem}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(4,1fr)}
+@media (max-width:1060px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.5rem;transition:box-shadow .2s,transform .2s}
+.tile:hover{box-shadow:0 12px 30px -14px rgba(41,50,63,.35);transform:translateY(-2px)}
+.sec.tint .tile{border-color:transparent}
+.tile h3{font-size:1.1rem;margin:1rem 0 .4rem;hyphens:manual;overflow-wrap:anywhere}
+.tile p{color:var(--soft);margin:0;font-size:.98rem}
+.ico{width:48px;height:48px;border-radius:12px;background:#E6EEF7;color:var(--accent);display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
+.tile.focus{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tile.focus p{color:#C9D6E5}
+.tile.focus .ico{background:rgba(115,156,194,.22);color:#BFD3E8}
+.tile{position:relative}
+.badge{position:absolute;top:1.6rem;right:1.4rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--blue);color:var(--navy2);padding:.15rem .5rem;border-radius:999px;vertical-align:middle}
+.contact{background:var(--navy);color:#fff;border-radius:20px;padding:2.6rem 2.4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.contact h2{color:#fff;margin:0 0 .4rem}
+.contact p{color:#C9D6E5;margin:0}
+.more{color:var(--soft);font-size:.95rem;margin-top:2.5rem}
+main.doc{padding:3rem 0 4rem}
+main.doc h1{font-size:2rem;line-height:1.2;margin:0 0 1.2rem}
+main.doc h2{font-size:1.25rem;margin:2.2rem 0 .6rem}
+main.doc h3{font-size:1rem;margin:1.4rem 0 .3rem}
+p{margin:0 0 .8rem}
 nav.lang a{margin-right:1rem}
-section{border-top:1px solid var(--line);margin-top:2rem}
-footer{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
-footer a{color:inherit;margin-right:1.2rem}
+section.lang{border-top:1px solid var(--line);margin-top:2rem}
+footer{background:var(--navy2);color:#A9B7C8;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;padding-bottom:1.6rem}
+footer a{color:#DCE6F2;margin-left:1.4rem;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:640px){.top nav{display:none}.hero .wrap{padding-top:3rem;padding-bottom:3.5rem}.sec{padding:3.2rem 0}.contact{padding:2rem 1.5rem}footer a{margin:0 1.2rem 0 0}}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bear" viewBox="0 0 120 120">
       <circle cx="28" cy="28" r="16" fill="#C68B59"/><circle cx="28" cy="28" r="8" fill="#F2C9A0"/>
@@ -42,31 +79,29 @@ footer a{color:inherit;margin-right:1.2rem}
       <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
       <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
     </symbol></svg>
-<main>
-<header><a href="../index.html"><img src="../logo.png" width="1532" height="207" alt="networks-studio.de"></a></header>
-
-<h1>Rechen-Bär: Rechnen für Kinder</h1>
+<div class="top"><div class="wrap"><a href="../index.html"><img src="../logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="../index.html#leistungen">Leistungen</a><a href="../index.html#branchen">Branchen</a><a href="../index.html#kontakt">Kontakt</a></nav></div></div>
+<main class="doc"><div class="wrap narrow">
+<h1><svg width="56" height="56" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg> Rechen-Bär: Rechnen für Kinder</h1>
 <nav class="lang"><a href="#de">Deutsch</a><a href="#en">English</a><a href="#es">Español</a><a href="#it">Italiano</a></nav>
-<section id="de" lang="de">
+<section class="lang" id="de" lang="de">
 <h2>Rechen-Bär</h2>
 <p>Spielend rechnen lernen mit dem Bären – ohne Werbung, ohne Internet.</p>
 <p><a href="datenschutz.html#de">Datenschutz</a></p>
 </section>
-<section id="en" lang="en">
+<section class="lang" id="en" lang="en">
 <h2>Math Bear</h2>
 <p>Kids learn numbers and math with a friendly bear – no ads, works offline.</p>
 <p><a href="datenschutz.html#en">Privacy</a></p>
 </section>
-<section id="es" lang="es">
+<section class="lang" id="es" lang="es">
 <h2>Oso Matemático</h2>
 <p>Aprende a contar y hacer cuentas con un oso simpático, sin anuncios.</p>
 <p><a href="datenschutz.html#es">Privacidad</a></p>
 </section>
-<section id="it" lang="it">
+<section class="lang" id="it" lang="it">
 <h2>Orso Matematico</h2>
 <p>Impara a contare e fare i conti con un orso simpatico, senza pubblicità.</p>
 <p><a href="datenschutz.html#it">Privacy</a></p>
-</section>
-</main>
-<footer><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../rechen-baer/index.html">Rechen-Bär</a></footer>
+</section></div></main>
+<footer><div class="wrap"><span>© 2026 networks-studio · Krailling</span><span><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></span></div></footer>
 </body></html>
