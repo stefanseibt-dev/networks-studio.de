@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>E-Mail-Signatur – networks-studio</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#2B3442}
+.box{border:1px solid #E2E8F0;border-radius:10px;padding:1.2rem;margin:.6rem 0 1rem}
+button{font:inherit;font-weight:600;background:#333F50;color:#fff;border:0;border-radius:99px;padding:.6rem 1.3rem;cursor:pointer}
+pre{background:#F4F7FB;border-radius:10px;padding:1rem;white-space:pre-wrap}small{color:#5C6B80}</style></head>
+<body><h1>E-Mail-Signatur</h1>
+<p>Für Gmail im Browser: auf „Signatur kopieren“ tippen, dann in Gmail unter Einstellungen → Signatur einfügen.</p>
+<div class="box" id="sig"><table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#2B3442">
+<tr><td style="padding:0 0 8px"><div style="font-weight:bold;font-size:14px;color:#333F50">Stefan Seibt</div><div style="color:#5C6B80">Inhaber · networks-studio – Business Solutions</div></td></tr>
+<tr><td style="padding:0 0 8px"><a href="https://networks-studio.de"><img src="https://networks-studio.de/logo.png" width="260" height="35" alt="networks-studio.de – Business Solutions" style="display:block;border:0;width:260px;height:35px"></a></td></tr>
+<tr><td style="font-size:12px;color:#5C6B80">Muggenthaler Str. 6a · 82152 Krailling<br>
+T <a href="tel:+4915678639420" style="color:#4F7FAF;text-decoration:none">+49 15678 639420</a> · <a href="mailto:stefan.seibt@networks-studio.de" style="color:#4F7FAF;text-decoration:none">stefan.seibt@networks-studio.de</a><br>
+<a href="https://networks-studio.de" style="color:#4F7FAF;text-decoration:none">networks-studio.de</a> · USt-IdNr. DE244400124</td></tr>
+</table></div>
+<button id="copy">Signatur kopieren</button> <small id="ok" hidden>Kopiert ✓</small>
+<h2>Nur Text (für die Gmail-App auf dem Handy)</h2>
+<pre id="txt">Stefan Seibt
+Inhaber · networks-studio – Business Solutions
+
+Muggenthaler Str. 6a · 82152 Krailling
+T +49 15678 639420
+stefan.seibt@networks-studio.de
+networks-studio.de · USt-IdNr. DE244400124</pre>
+<button id="copytxt">Text kopieren</button> <small id="ok2" hidden>Kopiert ✓</small>
+<script>
+const flash=(id)=>{const e=document.getElementById(id);e.hidden=false;setTimeout(()=>e.hidden=true,2000)};
+const sel=(el)=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)};
+document.getElementById('copy').onclick=async()=>{const el=document.getElementById('sig');
+try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([document.getElementById('txt').textContent],{type:'text/plain'})})]);}
+catch(e){sel(el);document.execCommand('copy');}flash('ok')};
+document.getElementById('copytxt').onclick=async()=>{const t=document.getElementById('txt').textContent;
+try{await navigator.clipboard.writeText(t)}catch(e){sel(document.getElementById('txt'));document.execCommand('copy')}flash('ok2')};
+</script></body></html>
