@@ -37,8 +37,9 @@ a{color:var(--accent)}
 .sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem;letter-spacing:-.01em}
 .sec .intro{color:var(--soft);max-width:40rem;margin:0 0 2.5rem;font-size:1.08rem}
 .grid{display:grid;gap:1.25rem;grid-template-columns:repeat(4,1fr)}
-@media (max-width:1060px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1060px){.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:1fr}}
+@media (max-width:560px){.grid,.grid.three{grid-template-columns:1fr}}
 .tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.5rem;transition:box-shadow .2s,transform .2s}
 .tile:hover{box-shadow:0 12px 30px -14px rgba(41,50,63,.35);transform:translateY(-2px)}
 .sec.tint .tile{border-color:transparent}
@@ -79,7 +80,7 @@ footer a:hover{text-decoration:underline}
       <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
       <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
     </symbol></svg>
-<div class="top"><div class="wrap"><a href="index.html"><img src="logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="index.html#leistungen">Leistungen</a><a href="index.html#branchen">Branchen</a><a href="index.html#kontakt">Kontakt</a></nav></div></div>
+<div class="top"><div class="wrap"><a href="index.html"><img src="logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="index.html#leistungen">Leistungen</a><a href="index.html#werte">Über uns</a><a href="index.html#branchen">Branchen</a><a href="index.html#kontakt">Kontakt</a></nav></div></div>
 <main class="doc"><div class="wrap narrow">
 <h1>Datenschutzerklärung</h1>
 <p>Diese Erklärung gilt für die Website networks-studio.de. Für die App Rechen-Bär gibt es eine
