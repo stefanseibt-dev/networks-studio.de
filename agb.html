@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGB – networks-studio</title>
+<meta name="description" content="networks-studio – Business Solutions: automatische Dokumentenverarbeitung, KI-Lösungen und Web-Apps für Luftfahrt, Industrie und Rettungsdienst.">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+:root{--navy:#333F50;--navy2:#29323F;--ink:#2B3442;--soft:#5C6B80;--line:#E2E8F0;--tint:#F4F7FB;--accent:#4F7FAF;--blue:#739CC2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+.narrow{max-width:46rem}
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}
+.top a:first-child{min-width:0;max-width:100%}
+.top img{display:block;height:auto;width:auto;max-height:58px;max-width:100%}
+.top nav{display:flex;gap:1.6rem;flex-wrap:wrap}
+.top nav a{color:#DCE6F2;text-decoration:none;font-weight:600;font-size:.98rem}
+.top nav a:hover{color:#fff}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
+.hero .net{position:absolute;right:-10rem;top:-3rem;width:44rem;height:auto;aspect-ratio:600/480;opacity:.6;pointer-events:none}
+@media (max-width:900px){.hero .net{opacity:.25}}
+.hero .wrap{position:relative;padding-top:4.5rem;padding-bottom:5rem}
+.hero h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.12;margin:0 0 1.2rem;max-width:40rem;letter-spacing:-.01em}
+.hero p{font-size:1.18rem;color:#D3DEEB;max-width:38rem;margin:0 0 2rem}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--blue);color:var(--navy2)}
+.btn.primary:hover{background:#8DB2D6}
+.btn.ghost{color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{border-color:#fff}
+.sec{padding:4.5rem 0}
+.sec.tint{background:var(--tint)}
+.sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .6rem;line-height:1.2;letter-spacing:-.01em}
+.sec .intro{color:var(--soft);max-width:40rem;margin:0 0 2.5rem;font-size:1.08rem}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(4,1fr)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1060px){.grid{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:1fr}}
+@media (max-width:560px){.grid,.grid.three{grid-template-columns:1fr}}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.5rem;transition:box-shadow .2s,transform .2s}
+.tile:hover{box-shadow:0 12px 30px -14px rgba(41,50,63,.35);transform:translateY(-2px)}
+.sec.tint .tile{border-color:transparent}
+.tile h3{font-size:1.1rem;margin:1rem 0 .4rem;hyphens:manual;overflow-wrap:anywhere}
+.tile p{color:var(--soft);margin:0;font-size:.98rem}
+.ico{width:48px;height:48px;border-radius:12px;background:#E6EEF7;color:var(--accent);display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
+.tile.focus{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tile.focus p{color:#C9D6E5}
+.tile.focus .ico{background:rgba(115,156,194,.22);color:#BFD3E8}
+.tile{position:relative}
+.badge{position:absolute;top:1.6rem;right:1.4rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--blue);color:var(--navy2);padding:.15rem .5rem;border-radius:999px;vertical-align:middle}
+.how{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
+.how h2{color:#fff}
+.how .intro{color:#C9D6E5;margin-bottom:0}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:1rem}
+.steps li{counter-increment:s;position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem 1.2rem 1.1rem 4rem}
+.steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--blue);color:var(--navy2);font-weight:800;display:grid;place-items:center}
+.steps strong{display:block;margin-bottom:.2rem}
+.steps span{color:#C9D6E5;font-size:.96rem}
+@media (max-width:900px){.how-grid{grid-template-columns:1fr;gap:2rem}}
+.note{display:flex;gap:1.2rem;align-items:flex-start;margin-top:1.25rem;background:var(--tint);border-left:4px solid var(--blue);border-radius:0 16px 16px 0;padding:1.5rem 1.6rem}
+.note h3{margin:0 0 .35rem;font-size:1.1rem}
+.note p{margin:0;color:var(--soft)}
+.note .ico{flex:none}
+.mvp{display:inline-flex;align-items:center;gap:1rem;margin-top:2.2rem;padding:.9rem 1.3rem;border-radius:16px;background:rgba(115,156,194,.14);border:1px solid rgba(115,156,194,.35);color:#fff;text-decoration:none}
+.mvp b{font-size:2rem;line-height:1;color:var(--blue);white-space:nowrap}
+.mvp span{font-size:.95rem;color:#D3DEEB;line-height:1.35}
+.mvp:hover{border-color:var(--blue)}
+.flex{margin:1.6rem 0 0;padding:1rem 1.2rem;border-left:3px solid var(--blue);background:rgba(115,156,194,.1);border-radius:0 12px 12px 0;color:#D3DEEB;font-size:.98rem}
+.flex b{color:#fff;display:block;margin-bottom:.2rem}
+.fine{margin:1.4rem 0 0;color:var(--soft);font-size:.86rem}
+.sec.tint .note{background:#fff}
+.contact{background:var(--navy);color:#fff;border-radius:20px;padding:2.6rem 2.4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.contact h2{color:#fff;margin:0 0 .4rem}
+.contact p{color:#C9D6E5;margin:0}
+.more{color:var(--soft);font-size:.95rem;margin-top:2.5rem}
+main.doc{padding:3rem 0 4rem}
+main.doc h1{font-size:2rem;line-height:1.2;margin:0 0 1.2rem}
+main.doc h2{font-size:1.25rem;margin:2.2rem 0 .6rem}
+main.doc h3{font-size:1rem;margin:1.4rem 0 .3rem}
+p{margin:0 0 .8rem}
+nav.lang a{margin-right:1rem}
+section.lang{border-top:1px solid var(--line);margin-top:2rem}
+footer{background:var(--navy2);color:#A9B7C8;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;padding-bottom:1.6rem}
+footer a{color:#DCE6F2;margin-left:1.4rem;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:640px){.top nav{display:none}.hero .wrap{padding-top:3rem;padding-bottom:3.5rem}.sec{padding:3.2rem 0}.contact{padding:2rem 1.5rem}footer a{margin:0 1.2rem 0 0}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bear" viewBox="0 0 120 120">
+      <circle cx="28" cy="28" r="16" fill="#C68B59"/><circle cx="28" cy="28" r="8" fill="#F2C9A0"/>
+      <circle cx="92" cy="28" r="16" fill="#C68B59"/><circle cx="92" cy="28" r="8" fill="#F2C9A0"/>
+      <circle cx="60" cy="64" r="44" fill="#C68B59"/>
+      <ellipse cx="60" cy="82" rx="21" ry="16" fill="#F2C9A0"/>
+      <circle cx="43" cy="58" r="5" fill="#1F2A44"/><circle cx="77" cy="58" r="5" fill="#1F2A44"/>
+      <circle cx="45" cy="56" r="1.6" fill="#fff"/><circle cx="79" cy="56" r="1.6" fill="#fff"/>
+      <circle cx="32" cy="74" r="6" fill="#FF9AA2" opacity=".7"/><circle cx="88" cy="74" r="6" fill="#FF9AA2" opacity=".7"/>
+      <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
+      <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+    </symbol></svg>
+<div class="top"><div class="wrap"><a href="index.html"><img src="logo-dark.png" width="1532" height="207" alt="networks-studio.de – Business Solutions"></a><nav><a href="index.html#leistungen">Leistungen</a><a href="index.html#vorgehen">Vorgehen</a><a href="index.html#werte">Über uns</a><a href="index.html#kmu">Für KMU</a><a href="index.html#branchen">Branchen</a><a href="index.html#kontakt">Kontakt</a></nav></div></div>
+<main class="doc"><div class="wrap narrow">
+<h1>Allgemeine Geschäftsbedingungen</h1>
+<p>Für Verträge mit Unternehmen über Analyse, Softwareentwicklung, Installation, Pflege und Weiterentwicklung.
+Gilt nicht gegenüber Verbraucherinnen und Verbrauchern. <a href="networks-studio-agb.pdf">AGB als PDF</a></p>
+<h2>§ 1 Geltungsbereich</h2>
+<ol><li>Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge zwischen networks-studio, Inhaber Stefan Seibt, Muggenthaler Str. 6a, 82152 Krailling (nachfolgend „Auftragnehmer“) und seinen Kunden (nachfolgend „Auftraggeber“) über Beratung, Analyse, Softwareentwicklung, Installation, Pflege und Weiterentwicklung.</li><li>Die AGB gelten ausschließlich gegenüber Unternehmern im Sinne von § 14 BGB, juristischen Personen des öffentlichen Rechts und öffentlich-rechtlichen Sondervermögen.</li><li>Geschäftsbedingungen des Auftraggebers gelten nur, wenn der Auftragnehmer ihnen ausdrücklich in Textform zustimmt. Das gilt auch, wenn der Auftragnehmer in Kenntnis abweichender Bedingungen leistet.</li><li>Bei Widersprüchen gelten die Vertragsbestandteile in dieser Rangfolge: Angebot bzw. Einzelauftrag, Leistungsbeschreibung, Vereinbarung zur Auftragsverarbeitung, diese AGB.</li></ol>
+<h2>§ 2 Angebot und Vertragsschluss</h2>
+<ol><li>Angebote des Auftragnehmers sind bis zu dem im Angebot genannten Datum gültig, sonst 30 Tage ab Angebotsdatum.</li><li>Ein Vertrag kommt zustande, wenn der Auftraggeber das Angebot in Textform annimmt (z. B. unterschriebenes Angebot, E-Mail, Bestellung) oder der Auftragnehmer eine Bestellung in Textform bestätigt.</li></ol>
+<h2>§ 3 Leistungen</h2>
+<ol><li>Art und Umfang der Leistungen ergeben sich aus dem Angebot und der Leistungsbeschreibung. Leistungen nach Aufwand (Analyse, agile Entwicklung, Pflege, Weiterentwicklung) sind Dienstleistungen; ein bestimmter Erfolg ist nur geschuldet, wenn dies ausdrücklich als Festpreis-Werkleistung vereinbart ist.</li><li>Der Auftragnehmer erbringt die Leistungen eigenverantwortlich und bestimmt Arbeitszeit, Arbeitsort und Arbeitsmittel selbst. Anforderungen des Auftraggebers werden über die benannten Ansprechpartner bzw. das gemeinsame Backlog abgestimmt; ein Weisungsrecht gegenüber Personen des Auftragnehmers besteht nicht.</li><li>Der Auftragnehmer darf qualifizierte Subunternehmer einsetzen. Er bleibt für deren Leistungen verantwortlich. Soweit personenbezogene Daten betroffen sind, gelten die Regeln der Vereinbarung zur Auftragsverarbeitung.</li><li>Unterstützt der Auftragnehmer bei Datenschutz, Datensicherheit, AI Act oder dem Einsatz von KI, handelt es sich um technische und organisatorische Umsetzungsunterstützung. Eine Rechtsberatung erbringt der Auftragnehmer nicht; rechtliche Fragen klärt der Auftraggeber mit einer Rechtsanwältin oder einem Rechtsanwalt, die der Auftragnehmer auf Wunsch vermittelt.</li></ol>
+<h2>§ 4 Mitwirkung des Auftraggebers</h2>
+<ol><li>Der Auftraggeber erbringt rechtzeitig und unentgeltlich die in Angebot und Leistungsbeschreibung genannten Mitwirkungen, insbesondere: benannte Ansprechpartner mit Entscheidungsbefugnis, Zugänge zu Test- und Zielumgebung, Testdaten, Zugang zu Arbeitsplätzen für die Analyse vor Ort sowie zeitnahe Prüfung von Ergebnissen.</li><li>Verzögert sich die Mitwirkung, verschieben sich Termine angemessen. Dadurch entstehender Mehraufwand wird nach den vereinbarten Sätzen vergütet.</li></ol>
+<h2>§ 5 Betrieb und Daten beim Auftraggeber</h2>
+<ol><li>Die Anwendungen laufen in der IT-Umgebung des Auftraggebers (eigene Server oder eigenes Cloud-Konto). Betrieb, Hosting, Verfügbarkeit, Netzwerk- und Serversicherheit, Datensicherung und die Kosten dafür liegen beim Auftraggeber, soweit nicht ausdrücklich anders vereinbart.</li><li>Der Auftraggeber sichert seine Daten regelmäßig und dem Stand der Technik entsprechend, insbesondere vor Installationen und Updates.</li><li>Enthält eine Anwendung KI-Funktionen, prüft der Auftraggeber deren Ergebnisse in angemessener Weise, bevor er darauf gestützte Entscheidungen trifft. Verträge mit Anbietern von KI-Modellen oder Cloud-Diensten schließt der Auftraggeber selbst, soweit nicht anders vereinbart.</li></ol>
+<h2>§ 6 Termine und höhere Gewalt</h2>
+<ol><li>Termine sind nur verbindlich, wenn sie ausdrücklich als verbindlich vereinbart sind.</li><li>Ereignisse höherer Gewalt und andere Umstände, die der Auftragnehmer nicht zu vertreten hat (z. B. Krankheit ohne Vertretungsmöglichkeit, Ausfälle von Diensten Dritter), verlängern Fristen um die Dauer der Behinderung und eine angemessene Anlaufzeit.</li></ol>
+<h2>§ 7 Vergütung und Zahlung</h2>
+<ol><li>Es gelten die Preise aus dem Angebot zuzüglich der gesetzlichen Umsatzsteuer. Leistungen nach Aufwand werden monatlich mit Tätigkeitsnachweis abgerechnet, Pflegepauschalen monatlich im Voraus. Reisekosten werden nach Angebot berechnet.</li><li>Rechnungen sind innerhalb von 14 Tagen nach Rechnungsdatum ohne Abzug zu zahlen, soweit nicht anders vereinbart. Bei Zahlungsverzug gelten die gesetzlichen Regelungen (§ 288 BGB).</li><li>Der Auftraggeber kann nur mit unbestrittenen oder rechtskräftig festgestellten Forderungen aufrechnen.</li><li>Stundensätze für laufende Leistungen kann der Auftragnehmer frühestens 12 Monate nach Vertragsbeginn mit einer Ankündigung von 3 Monaten angemessen anpassen. Bei einer Erhöhung um mehr als 5 % kann der Auftraggeber die betroffene laufende Leistung zum Zeitpunkt der Erhöhung kündigen.</li></ol>
+<h2>§ 8 Abnahme</h2>
+<ol><li>Werkleistungen (z. B. Festpreis-Entwicklung, Installation) nimmt der Auftraggeber nach Fertigstellungsmeldung innerhalb von 10 Arbeitstagen anhand der vereinbarten Akzeptanzkriterien ab. Unwesentliche Mängel berechtigen nicht zur Verweigerung der Abnahme.</li><li>Die Abnahme gilt als erklärt, wenn der Auftraggeber sie nicht innerhalb der Frist unter Angabe mindestens eines wesentlichen Mangels verweigert oder wenn er die Leistung produktiv nutzt (§ 640 Abs. 2 BGB).</li></ol>
+<h2>§ 9 Nutzungsrechte</h2>
+<ol><li>Basis-Komponenten des Auftragnehmers (z. B. Frameworks, Bibliotheken, wiederverwendbare Module), die er unabhängig vom Auftrag entwickelt hat oder allgemein verwendet, bleiben beim Auftragnehmer. Der Auftraggeber erhält daran ein einfaches, zeitlich unbegrenztes, nur an verbundene Unternehmen (§ 15 AktG) übertragbares Recht, sie im Rahmen der Anwendung zu nutzen, anzupassen und weiterzuentwickeln.</li><li>An den kundenspezifischen Teilen erhält der Auftraggeber das im Angebot vereinbarte Nutzungsrecht; ist nichts vereinbart, ein einfaches, zeitlich und räumlich unbegrenztes Recht für alle Nutzungsarten.</li><li>Die Rechte gehen mit vollständiger Bezahlung der jeweiligen Leistung über. Bis dahin darf der Auftraggeber die Ergebnisse zu Test- und Abnahmezwecken nutzen.</li><li>Für Open-Source-Bausteine gelten deren Lizenzen vorrangig. Der Auftragnehmer setzt nur Bausteine ein, deren Lizenzen den vereinbarten Einsatz erlauben, und liefert eine Liste der verwendeten Lizenzen mit.</li><li>Daten und Inhalte des Auftraggebers bleiben bei ihm. Der Auftragnehmer nutzt sie nur zur Vertragserfüllung.</li></ol>
+<h2>§ 10 Mängel</h2>
+<ol><li>Bei Werkleistungen leistet der Auftragnehmer bei Mängeln zunächst Nacherfüllung nach seiner Wahl durch Beseitigung, Umgehung oder Neuerstellung. Schlägt die Nacherfüllung nach angemessener Frist fehl, kann der Auftraggeber nach den gesetzlichen Regeln mindern oder zurücktreten; Schadensersatz nur nach § 11.</li><li>Mängel sind nachvollziehbar in Textform zu melden. Keine Mängel sind Abweichungen, die auf Änderungen des Auftraggebers oder Dritter an der Anwendung oder Umgebung, auf nicht vereinbarte Einsatzbedingungen oder auf fehlende Mitwirkung zurückgehen.</li><li>Ansprüche wegen Mängeln verjähren in 12 Monaten ab Abnahme. Das gilt nicht bei Vorsatz, grober Fahrlässigkeit, Arglist, Verletzung von Leben, Körper oder Gesundheit sowie für Ansprüche nach dem Produkthaftungsgesetz; hier gelten die gesetzlichen Fristen.</li></ol>
+<h2>§ 11 Haftung</h2>
+<ol><li>Der Auftragnehmer haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, bei Übernahme einer Garantie, bei arglistigem Verschweigen eines Mangels und nach dem Produkthaftungsgesetz.</li><li>Bei leichter Fahrlässigkeit haftet der Auftragnehmer nur bei Verletzung einer wesentlichen Vertragspflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Auftraggeber regelmäßig vertrauen darf (Kardinalpflicht), und begrenzt auf den vertragstypischen, bei Vertragsschluss vorhersehbaren Schaden.</li><li>Für den Verlust von Daten haftet der Auftragnehmer bei leichter Fahrlässigkeit nur in Höhe des Aufwands, der bei ordnungsgemäßer und regelmäßiger Datensicherung durch den Auftraggeber zur Wiederherstellung erforderlich gewesen wäre.</li><li>Diese Regeln gelten auch für die persönliche Haftung von Mitarbeitenden, Subunternehmern und Erfüllungsgehilfen des Auftragnehmers.</li></ol>
+<h2>§ 12 Vertraulichkeit, Datenschutz, Referenzen</h2>
+<ol><li>Beide Parteien behandeln vertrauliche Informationen der anderen Partei, insbesondere Geschäftsgeheimnisse, vertraulich und nutzen sie nur zur Vertragserfüllung – auch drei Jahre über das Vertragsende hinaus. Ausgenommen sind Informationen, die allgemein bekannt sind, rechtmäßig von Dritten erlangt wurden oder offengelegt werden müssen.</li><li>Kann der Auftragnehmer personenbezogene Daten einsehen, schließen die Parteien vor Beginn eine Vereinbarung zur Auftragsverarbeitung nach Art. 28 DSGVO.</li><li>Der Auftragnehmer nennt den Auftraggeber nur nach dessen Zustimmung als Referenz.</li></ol>
+<h2>§ 13 Laufzeit und Kündigung laufender Leistungen</h2>
+<ol><li>Pflege- und Wartungsverträge laufen zunächst 12 Monate ab Installation bzw. Abnahme und verlängern sich jeweils um 12 Monate, wenn sie nicht mit einer Frist von 3 Monaten zum Laufzeitende in Textform gekündigt werden, soweit im Angebot nichts anderes vereinbart ist.</li><li>Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.</li><li>Bei Vertragsende übergibt der Auftragnehmer auf Wunsch den aktuellen Quellcode und die Dokumentation und unterstützt eine Übergabe an einen Nachfolger nach Aufwand.</li></ol>
+<h2>§ 14 Schlussbestimmungen</h2>
+<ol><li>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.</li><li>Ist der Auftraggeber Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist Gerichtsstand für alle Streitigkeiten aus dem Vertrag der Sitz des Auftragnehmers. Der Auftragnehmer kann auch am Sitz des Auftraggebers klagen.</li><li>Änderungen und Ergänzungen des Vertrags bedürfen der Textform.</li><li>Sollte eine Bestimmung unwirksam sein, bleibt der Vertrag im Übrigen wirksam. An die Stelle der unwirksamen Bestimmung tritt die gesetzliche Regelung.</li></ol>
+<p><small>Stand: Dezember 2026</small></p></div></main>
+<footer><div class="wrap"><span>© 2026 networks-studio · Krailling</span><span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></span></div></footer>
+</body></html>
