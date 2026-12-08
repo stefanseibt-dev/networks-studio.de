@@ -51,6 +51,9 @@ a{color:var(--accent)}
 .tile.focus p{color:#C9D6E5}
 .tile.focus .ico{background:rgba(115,156,194,.22);color:#BFD3E8}
 .tile{position:relative}
+.tile.wide{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:1.25rem;align-items:start}
+.tile.wide h3{margin-top:.6rem;padding-right:7rem}.tile.wide p{grid-column:2;max-width:62rem}
+@media (max-width:560px){.tile.wide{display:block}.tile.wide h3{margin-top:1rem}}
 .badge{position:absolute;top:1.6rem;right:1.4rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--blue);color:var(--navy2);padding:.15rem .5rem;border-radius:999px;vertical-align:middle}
 .how{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
 .how h2{color:#fff}
