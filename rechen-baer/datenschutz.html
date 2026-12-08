@@ -20,10 +20,19 @@ a{color:inherit}
 .pill{background:#fff;border-radius:99rem;padding:.35rem 1rem;text-decoration:none;font-weight:600;box-shadow:0 .25rem 0 var(--shadow)}
 .pill[aria-current]{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #0D1424}
 .hero{position:relative;text-align:center;padding:1.5rem 0 9rem;overflow:hidden}
-.sun{position:absolute;right:6%;top:.5rem;width:8rem;height:8rem;border-radius:50%;background:#FFCB3D;box-shadow:0 0 0 1.6rem rgba(255,203,61,.18)}
-.cloud{position:absolute;background:#fff;border-radius:99rem;opacity:.9}
-.cloud.c1{left:6%;top:3rem;width:9rem;height:2.6rem}
-.cloud.c2{right:24%;top:9rem;width:6rem;height:2rem}
+.sky{position:absolute;pointer-events:none;overflow:visible}
+.sun{right:max(1.5rem,7%);top:1.2rem;width:9rem;height:9rem}
+.sun .glow,.sun .core{transform-box:fill-box;transform-origin:center}
+.sun .core{animation:sunPulse 4s ease-in-out infinite}.sun .glow{animation:sunGlow 4s ease-in-out infinite}
+@keyframes sunPulse{50%{transform:scale(1.05)}}@keyframes sunGlow{50%{transform:scale(1.15);opacity:.7}}
+.cloud{animation:drift 60s ease-in-out infinite alternate}
+.cloud.c1{left:4%;top:3.5rem;width:12rem}.cloud.c2{left:72%;top:17rem;width:9rem;animation-duration:75s;animation-delay:-20s}
+.cloud.c3{left:30%;top:13rem;width:7rem;animation-duration:50s;animation-delay:-35s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(140px)}}
+.hero>.wrap{position:relative;z-index:1}
+.birds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bird{position:absolute;left:0;width:3.2rem;height:1.6rem}.bird svg{width:100%;height:100%;overflow:visible}
+@media (prefers-reduced-motion:reduce){.cloud,.sun .core,.sun .glow{animation:none}}
 .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:9rem}
 .bubble{position:relative;display:inline-block;background:#fff;border-radius:2rem;padding:1.2rem 1.8rem;max-width:40rem;box-shadow:0 .4rem 0 #C9DCEC;margin:0 0 1.6rem}
 .bubble:after{content:"";position:absolute;left:50%;bottom:-1rem;margin-left:-1rem;border:1rem solid transparent;border-bottom:0;border-top-color:#fff}
@@ -72,7 +81,7 @@ footer .links a{margin-left:1.2rem}
 /* Sprachwahl: ohne JavaScript stehen alle Sprachen untereinander */
 html[data-l] .L{display:none}
 html[data-l=de] .L[data-l=de],html[data-l=en] .L[data-l=en],html[data-l=es] .L[data-l=es],html[data-l=it] .L[data-l=it]{display:block}
-@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5rem;height:5rem;right:-1rem}.cloud.c2{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5.5rem;height:5.5rem;right:.8rem;top:13.5rem}.cloud.c1{width:7rem;top:15rem;left:2%}.cloud.c2{left:62%;top:21rem;width:5.5rem}.cloud.c3{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
 @media (prefers-reduced-motion:reduce){.bear{animation:none}html{scroll-behavior:auto}}
 </style>
 <script>(()=>{const L=["de","en","es","it"],h=document.documentElement;

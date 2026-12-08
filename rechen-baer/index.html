@@ -20,10 +20,19 @@ a{color:inherit}
 .pill{background:#fff;border-radius:99rem;padding:.35rem 1rem;text-decoration:none;font-weight:600;box-shadow:0 .25rem 0 var(--shadow)}
 .pill[aria-current]{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #0D1424}
 .hero{position:relative;text-align:center;padding:1.5rem 0 9rem;overflow:hidden}
-.sun{position:absolute;right:6%;top:.5rem;width:8rem;height:8rem;border-radius:50%;background:#FFCB3D;box-shadow:0 0 0 1.6rem rgba(255,203,61,.18)}
-.cloud{position:absolute;background:#fff;border-radius:99rem;opacity:.9}
-.cloud.c1{left:6%;top:3rem;width:9rem;height:2.6rem}
-.cloud.c2{right:24%;top:9rem;width:6rem;height:2rem}
+.sky{position:absolute;pointer-events:none;overflow:visible}
+.sun{right:max(1.5rem,7%);top:1.2rem;width:9rem;height:9rem}
+.sun .glow,.sun .core{transform-box:fill-box;transform-origin:center}
+.sun .core{animation:sunPulse 4s ease-in-out infinite}.sun .glow{animation:sunGlow 4s ease-in-out infinite}
+@keyframes sunPulse{50%{transform:scale(1.05)}}@keyframes sunGlow{50%{transform:scale(1.15);opacity:.7}}
+.cloud{animation:drift 60s ease-in-out infinite alternate}
+.cloud.c1{left:4%;top:3.5rem;width:12rem}.cloud.c2{left:72%;top:17rem;width:9rem;animation-duration:75s;animation-delay:-20s}
+.cloud.c3{left:30%;top:13rem;width:7rem;animation-duration:50s;animation-delay:-35s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(140px)}}
+.hero>.wrap{position:relative;z-index:1}
+.birds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bird{position:absolute;left:0;width:3.2rem;height:1.6rem}.bird svg{width:100%;height:100%;overflow:visible}
+@media (prefers-reduced-motion:reduce){.cloud,.sun .core,.sun .glow{animation:none}}
 .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:9rem}
 .bubble{position:relative;display:inline-block;background:#fff;border-radius:2rem;padding:1.2rem 1.8rem;max-width:40rem;box-shadow:0 .4rem 0 #C9DCEC;margin:0 0 1.6rem}
 .bubble:after{content:"";position:absolute;left:50%;bottom:-1rem;margin-left:-1rem;border:1rem solid transparent;border-bottom:0;border-top-color:#fff}
@@ -72,7 +81,7 @@ footer .links a{margin-left:1.2rem}
 /* Sprachwahl: ohne JavaScript stehen alle Sprachen untereinander */
 html[data-l] .L{display:none}
 html[data-l=de] .L[data-l=de],html[data-l=en] .L[data-l=en],html[data-l=es] .L[data-l=es],html[data-l=it] .L[data-l=it]{display:block}
-@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5rem;height:5rem;right:-1rem}.cloud.c2{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5.5rem;height:5.5rem;right:.8rem;top:13.5rem}.cloud.c1{width:7rem;top:15rem;left:2%}.cloud.c2{left:62%;top:21rem;width:5.5rem}.cloud.c3{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
 @media (prefers-reduced-motion:reduce){.bear{animation:none}html{scroll-behavior:auto}}
 </style>
 <script>(()=>{const L=["de","en","es","it"],h=document.documentElement;
@@ -94,7 +103,11 @@ h.dataset.l=pick();addEventListener('DOMContentLoaded',set);addEventListener('ha
 <div class="wrap bar"><a class="brand" href="index.html" data-href="index.html"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>Rechen-Bär</a>
 <nav class="pills"><a class="pill" href="#de" hreflang="de">Deutsch</a><a class="pill" href="#en" hreflang="en">English</a><a class="pill" href="#es" hreflang="es">Español</a><a class="pill" href="#it" hreflang="it">Italiano</a></nav></div>
 <div class="L" data-l="de" lang="de"><span data-title="Rechen-Bär: Rechnen für Kinder" hidden></span>
-<section class="hero"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<section class="hero"><svg class="sky sun" viewBox="0 0 220 220" aria-hidden="true"><circle class="glow" cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle class="core" cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
+<svg class="sky cloud c1" viewBox="0 0 240 90" aria-hidden="true"><ellipse cx="100" cy="56" rx="90" ry="34" fill="#fff"/><ellipse cx="160" cy="36" rx="60" ry="34" fill="#fff"/></svg>
+<svg class="sky cloud c2" viewBox="0 0 170 60" aria-hidden="true"><ellipse cx="72" cy="32" rx="70" ry="26" fill="#fff"/><ellipse cx="117" cy="22" rx="42" ry="22" fill="#fff"/></svg>
+<svg class="sky cloud c3" viewBox="0 0 130 45" aria-hidden="true"><ellipse cx="57" cy="24" rx="55" ry="20" fill="#fff" opacity=".85"/><ellipse cx="87" cy="20" rx="34" ry="18" fill="#fff" opacity=".85"/></svg>
+<div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Rechen-Bär</h1><p>Spielend rechnen lernen mit dem Bären – ohne Werbung, ohne Internet.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
 <a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=de"><img src="img/play-de.png" width="239" height="71" alt="Jetzt bei Google Play"></a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
@@ -121,7 +134,11 @@ h.dataset.l=pick();addEventListener('DOMContentLoaded',set);addEventListener('ha
 <p style="text-align:center;margin:2.2rem 0 0"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=de"><img src="img/play-de.png" width="239" height="71" alt="Jetzt bei Google Play"></a></p></div></section>
 </div>
 <div class="L" data-l="en" lang="en"><span data-title="Math Bear: Math for Kids" hidden></span>
-<section class="hero"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<section class="hero"><svg class="sky sun" viewBox="0 0 220 220" aria-hidden="true"><circle class="glow" cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle class="core" cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
+<svg class="sky cloud c1" viewBox="0 0 240 90" aria-hidden="true"><ellipse cx="100" cy="56" rx="90" ry="34" fill="#fff"/><ellipse cx="160" cy="36" rx="60" ry="34" fill="#fff"/></svg>
+<svg class="sky cloud c2" viewBox="0 0 170 60" aria-hidden="true"><ellipse cx="72" cy="32" rx="70" ry="26" fill="#fff"/><ellipse cx="117" cy="22" rx="42" ry="22" fill="#fff"/></svg>
+<svg class="sky cloud c3" viewBox="0 0 130 45" aria-hidden="true"><ellipse cx="57" cy="24" rx="55" ry="20" fill="#fff" opacity=".85"/><ellipse cx="87" cy="20" rx="34" ry="18" fill="#fff" opacity=".85"/></svg>
+<div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Math Bear</h1><p>Kids learn numbers and math with a friendly bear – no ads, works offline.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
 <a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=en"><img src="img/play-en.png" width="239" height="71" alt="Get it on Google Play"></a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
@@ -148,7 +165,11 @@ h.dataset.l=pick();addEventListener('DOMContentLoaded',set);addEventListener('ha
 <p style="text-align:center;margin:2.2rem 0 0"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=en"><img src="img/play-en.png" width="239" height="71" alt="Get it on Google Play"></a></p></div></section>
 </div>
 <div class="L" data-l="es" lang="es"><span data-title="Oso Matemático para niños" hidden></span>
-<section class="hero"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<section class="hero"><svg class="sky sun" viewBox="0 0 220 220" aria-hidden="true"><circle class="glow" cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle class="core" cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
+<svg class="sky cloud c1" viewBox="0 0 240 90" aria-hidden="true"><ellipse cx="100" cy="56" rx="90" ry="34" fill="#fff"/><ellipse cx="160" cy="36" rx="60" ry="34" fill="#fff"/></svg>
+<svg class="sky cloud c2" viewBox="0 0 170 60" aria-hidden="true"><ellipse cx="72" cy="32" rx="70" ry="26" fill="#fff"/><ellipse cx="117" cy="22" rx="42" ry="22" fill="#fff"/></svg>
+<svg class="sky cloud c3" viewBox="0 0 130 45" aria-hidden="true"><ellipse cx="57" cy="24" rx="55" ry="20" fill="#fff" opacity=".85"/><ellipse cx="87" cy="20" rx="34" ry="18" fill="#fff" opacity=".85"/></svg>
+<div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Oso Matemático</h1><p>Aprende a contar y hacer cuentas con un oso simpático, sin anuncios.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
 <a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=es"><img src="img/play-es.png" width="239" height="71" alt="Disponible en Google Play"></a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
@@ -175,7 +196,11 @@ h.dataset.l=pick();addEventListener('DOMContentLoaded',set);addEventListener('ha
 <p style="text-align:center;margin:2.2rem 0 0"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=es"><img src="img/play-es.png" width="239" height="71" alt="Disponible en Google Play"></a></p></div></section>
 </div>
 <div class="L" data-l="it" lang="it"><span data-title="Orso Matematico per bambini" hidden></span>
-<section class="hero"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<section class="hero"><svg class="sky sun" viewBox="0 0 220 220" aria-hidden="true"><circle class="glow" cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle class="core" cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
+<svg class="sky cloud c1" viewBox="0 0 240 90" aria-hidden="true"><ellipse cx="100" cy="56" rx="90" ry="34" fill="#fff"/><ellipse cx="160" cy="36" rx="60" ry="34" fill="#fff"/></svg>
+<svg class="sky cloud c2" viewBox="0 0 170 60" aria-hidden="true"><ellipse cx="72" cy="32" rx="70" ry="26" fill="#fff"/><ellipse cx="117" cy="22" rx="42" ry="22" fill="#fff"/></svg>
+<svg class="sky cloud c3" viewBox="0 0 130 45" aria-hidden="true"><ellipse cx="57" cy="24" rx="55" ry="20" fill="#fff" opacity=".85"/><ellipse cx="87" cy="20" rx="34" ry="18" fill="#fff" opacity=".85"/></svg>
+<div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Orso Matematico</h1><p>Impara a contare e fare i conti con un orso simpatico, senza pubblicità.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
 <a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=it"><img src="img/play-it.png" width="239" height="71" alt="Disponibile su Google Play"></a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
@@ -213,7 +238,16 @@ t.addEventListener('keydown',(e)=>{if(e.key==='ArrowRight'){stop();go(cur()+1)}i
 t.addEventListener('scroll',()=>{const i=cur();d.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)))},{passive:true});
 let hover=false;c.addEventListener('mouseenter',()=>hover=true);c.addEventListener('mouseleave',()=>hover=false);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!user&&!hover&&t.offsetParent&&!document.hidden)go(cur()+1)},5000);
-});</script>
+});(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const B='<svg viewBox="0 0 40 20"><path d="M2 14 Q10 2 20 14" fill="none" stroke="#3D4B6B" stroke-width="3" stroke-linecap="round"/><path d="M20 14 Q30 2 38 14" fill="none" stroke="#3D4B6B" stroke-width="3" stroke-linecap="round"/></svg>';
+const fly=()=>{const box=[...document.querySelectorAll('.birds')].find((x)=>x.offsetParent);
+if(box&&!document.hidden){const{width:w,height:h}=box.getBoundingClientRect(),ltr=Math.random()<.5,n=1+Math.floor(Math.random()*3);
+const y0=h*(.06+Math.random()*.22),dur=9000+Math.random()*5000;
+for(let i=0;i<n;i++){const b=document.createElement('div');b.className='bird';b.innerHTML=B;b.style.top=(y0+i*22*(i%2?1:-1))+'px';
+const s=.7+Math.random()*.5,f=ltr?s:-s,x0=ltr?-80-i*50:w+40+i*50,x1=ltr?w+120:-160;
+const a=b.animate([{transform:'translate('+x0+'px,0) scale('+f+','+s+')'},{transform:'translate('+(x0+x1)/2+'px,'+(-30+Math.random()*60)+'px) scale('+f+','+s+')'},{transform:'translate('+x1+'px,'+(-20+Math.random()*40)+'px) scale('+f+','+s+')'}],{duration:dur+i*400,easing:'linear'});
+box.append(b);a.finished.then(()=>b.remove(),()=>b.remove());}}
+setTimeout(fly,12000+Math.random()*18000);};setTimeout(fly,2500);})();</script>
 <footer><div class="wrap"><span><span class="L" data-l="de">Entwickelt von <a href="../index.html">networks-studio</a></span><span class="L" data-l="en">Made by <a href="../index.html">networks-studio</a></span><span class="L" data-l="es">Desarrollado por <a href="../index.html">networks-studio</a></span><span class="L" data-l="it">Sviluppato da <a href="../index.html">networks-studio</a></span></span>
 <span class="links"><span class="L" data-l="de"><a href="datenschutz.html#de">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="mailto:stefan.seibt@networks-studio.de">Kontakt</a></span><span class="L" data-l="en"><a href="datenschutz.html#en">Privacy</a><a href="../impressum.html">Legal notice</a><a href="mailto:stefan.seibt@networks-studio.de">Contact</a></span><span class="L" data-l="es"><a href="datenschutz.html#es">Privacidad</a><a href="../impressum.html">Aviso legal</a><a href="mailto:stefan.seibt@networks-studio.de">Contacto</a></span><span class="L" data-l="it"><a href="datenschutz.html#it">Privacy</a><a href="../impressum.html">Note legali</a><a href="mailto:stefan.seibt@networks-studio.de">Contatto</a></span></span></div></footer>
 </body></html>
