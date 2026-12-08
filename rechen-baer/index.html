@@ -88,7 +88,9 @@ html[data-l=de] .L[data-l=de],html[data-l=en] .L[data-l=en],html[data-l=es] .L[d
 const pick=()=>{const a=location.hash.slice(1),b=(navigator.language||'de').slice(0,2);return L.includes(a)?a:L.includes(b)?b:'en'};
 const set=()=>{const l=pick();h.dataset.l=l;h.lang=l;document.querySelectorAll('.pill').forEach(p=>p.toggleAttribute('aria-current',p.hash==='#'+l));
 document.querySelectorAll('[data-href]').forEach(a=>a.href=a.dataset.href+'#'+l);const t=document.querySelector('.L[data-l='+l+'] [data-title]');if(t)document.title=t.dataset.title};
-h.dataset.l=pick();addEventListener('DOMContentLoaded',set);addEventListener('hashchange',()=>{set();scrollTo(0,0)})})();</script></head>
+const l0=pick();h.dataset.l=l0;h.lang=l0;addEventListener('DOMContentLoaded',set);
+// Sprachwechsel lädt die Seite neu: Browser (z. B. Edge, Chrome) erkennen die Sprache nur beim Laden und bieten sonst die falsche Übersetzung an.
+addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.reload()}})})();</script></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bear" viewBox="0 0 120 120">
       <circle cx="28" cy="28" r="16" fill="#C68B59"/><circle cx="28" cy="28" r="8" fill="#F2C9A0"/>
       <circle cx="92" cy="28" r="16" fill="#C68B59"/><circle cx="92" cy="28" r="8" fill="#F2C9A0"/>
