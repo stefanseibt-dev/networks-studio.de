@@ -4,6 +4,7 @@
 <meta name="description" content="Spielend das ABC lernen mit dem Bären – ohne Werbung, ohne Internet.">
 <meta name="theme-color" content="#DDF1FF">
 <link rel="icon" href="icon.png" type="image/png">
+<link rel="alternate" hreflang="de" href="#de"><link rel="alternate" hreflang="en" href="#en"><link rel="alternate" hreflang="es" href="#es"><link rel="alternate" hreflang="it" href="#it">
 <style>
 @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
@@ -13,7 +14,11 @@
 body{margin:0;font-family:Fredoka,'Comic Sans MS',system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--sky);line-height:1.5;overflow-x:hidden}
 a{color:inherit}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-.bar{padding-top:1rem;padding-bottom:1rem}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap}
+.pill{background:#fff;border-radius:99rem;padding:.35rem 1rem;text-decoration:none;font-weight:600;box-shadow:0 .25rem 0 var(--shadow)}
+.pill[aria-current]{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #0D1424}
+.pill .lc{display:none}
 .brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.35rem;text-decoration:none}
 .hero{position:relative;text-align:center;padding:1.5rem 0 9rem;overflow:hidden}
 .hero>.wrap{position:relative;z-index:1}
@@ -50,8 +55,19 @@ footer{background:var(--green);color:#fff;padding:1.2rem 0 2rem;font-weight:600}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 footer .links a{margin-left:1.2rem}
 @media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5.5rem;height:5.5rem;right:.8rem;top:13.5rem}.abc{font-size:2rem;top:14rem;left:4%}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
+@media (max-width:640px){.bar{flex-wrap:nowrap;gap:.6rem}.brand{font-size:1.15rem;min-width:0;white-space:nowrap}.brand svg{width:36px;height:36px;flex:none}.pills{flex-wrap:nowrap;gap:.35rem}.pill{padding:.35rem .65rem}.pill .ln{display:none}.pill .lc{display:inline}}
 @media (prefers-reduced-motion:reduce){.bear{animation:none}}
-</style></head>
+html[data-l] .L{display:none}
+html[data-l=de] .L[data-l=de],html[data-l=en] .L[data-l=en],html[data-l=es] .L[data-l=es],html[data-l=it] .L[data-l=it]{display:block}
+html[data-l=de] span.L[data-l=de],html[data-l=en] span.L[data-l=en],html[data-l=es] span.L[data-l=es],html[data-l=it] span.L[data-l=it]{display:inline}
+</style>
+<script>(()=>{const L=["de","en","es","it"],h=document.documentElement;
+const pick=()=>{const a=location.hash.slice(1),b=(navigator.language||'de').slice(0,2);return L.includes(a)?a:L.includes(b)?b:'en'};
+const set=()=>{const l=pick();h.dataset.l=l;h.lang=l;document.querySelectorAll('.pill').forEach(p=>p.toggleAttribute('aria-current',p.hash==='#'+l));
+document.querySelectorAll('[data-href]').forEach(a=>a.href=a.dataset.href+'#'+l);const t=document.querySelector('.L[data-l='+l+'] [data-title]');if(t)document.title=t.dataset.title};
+const l0=pick();h.dataset.l=l0;h.lang=l0;addEventListener('DOMContentLoaded',set);
+// Sprachwechsel lädt die Seite neu: Browser erkennen die Sprache nur beim Laden und bieten sonst die falsche Übersetzung an.
+addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.reload()}})})();</script></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bear" viewBox="0 0 120 120">
       <circle cx="28" cy="28" r="16" fill="#C68B59"/><circle cx="28" cy="28" r="8" fill="#F2C9A0"/>
       <circle cx="92" cy="28" r="16" fill="#C68B59"/><circle cx="92" cy="28" r="8" fill="#F2C9A0"/>
@@ -63,8 +79,9 @@ footer .links a{margin-left:1.2rem}
       <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
       <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
     </symbol></defs></svg>
-<div class="wrap bar"><a class="brand" href="index.html"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>Schreib-Bär</a></div>
-<main class="wrap"><section class="doc">
+<div class="wrap bar"><a class="brand" href="index.html" data-href="index.html"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg><span class="L" data-l="de" lang="de">Schreib-Bär</span><span class="L" data-l="en" lang="en">ABC Bear</span><span class="L" data-l="es" lang="es">Oso ABC</span><span class="L" data-l="it" lang="it">Orso ABC</span></a>
+<nav class="pills"><a class="pill" href="#de" hreflang="de" lang="de" title="Deutsch"><span class="ln">Deutsch</span><span class="lc" aria-label="Deutsch">DE</span></a><a class="pill" href="#en" hreflang="en" lang="en" title="English"><span class="ln">English</span><span class="lc" aria-label="English">EN</span></a><a class="pill" href="#es" hreflang="es" lang="es" title="Español"><span class="ln">Español</span><span class="lc" aria-label="Español">ES</span></a><a class="pill" href="#it" hreflang="it" lang="it" title="Italiano"><span class="ln">Italiano</span><span class="lc" aria-label="Italiano">IT</span></a></nav></div>
+<main class="wrap"><section class="doc L" data-l="de" lang="de"><span data-title="Schreib-Bär – Datenschutzerklärung" hidden></span>
 <h1>Schreib-Bär – Datenschutzerklärung</h1>
 <h2>Anbieter</h2>
 <p>networks-studio.de<br>c/o Stefan Seibt<br>Muggenthaler Str. 6a<br>82152 Krailling<br>Deutschland<br>Inhaber: Stefan Seibt<br>networks-studio.de<br>E-Mail: contact@networks-studio.de<br>Telefon: +49 15678 639420<br>USt-IdNr.: DE244400124</p>
@@ -77,8 +94,53 @@ footer .links a{margin-left:1.2rem}
 <p>Kauf (nur in der Version aus Google Play): Der Kauf wird vollständig über Google Play abgewickelt, es gilt die Datenschutzerklärung von Google. Wir erhalten nur die für Abrechnung und Steuer nötigen Bestellangaben (z. B. Bestellnummer und Land), keine Zahlungsdaten.</p>
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, sich bei einer Aufsichtsbehörde zu beschweren, z. B. beim Bayerischen Landesamt für Datenschutzaufsicht. Da alle Daten auf deinem Gerät bleiben, liegen bei uns keine Daten zu deiner Person vor.</p>
 <p>Stand: Dezember 2026</p>
-<a class="back" href="index.html">← Zur App-Seite</a>
+<a class="back" href="index.html#de">← Zur App-Seite</a>
+</section>
+<section class="doc L" data-l="en" lang="en"><span data-title="ABC Bear – Privacy policy" hidden></span>
+<h1>ABC Bear – Privacy policy</h1>
+<h2>Provider</h2>
+<p>networks-studio.de<br>c/o Stefan Seibt<br>Muggenthaler Str. 6a<br>82152 Krailling<br>Deutschland<br>Owner: Stefan Seibt<br>networks-studio.de<br>Email: contact@networks-studio.de<br>Phone: +49 15678 639420<br>VAT ID: DE244400124</p>
+<p>The controller within the meaning of the GDPR is the provider named above.</p>
+<p>ABC Bear collects no personal data and transmits nothing to us or to third parties. The app has no internet permission, contains no ads, no tracking and no analytics, and needs no account.</p>
+<p>Settings (e.g. the child’s first name and birth month, if entered), progress and statistics are stored only on this device. You can change them in the parents’ area, and they are deleted completely when you uninstall the app.</p>
+<p>Android may back up app data, encrypted, to your Google account as part of the device backup if you have turned this on in the Android settings. We have no access to it.</p>
+<p>Moving progress: the file is only created when you start this yourself, and it is saved wherever you choose (e.g. Google Drive or Downloads).</p>
+<p>Speech: the app uses your device’s text-to-speech. If you choose a voice marked “Internet”, the speech provider (e.g. Google) processes the sentences that are read aloud. They contain at most the first name you entered.</p>
+<p>Purchase (only in the version from Google Play): the purchase is handled entirely by Google Play, and Google’s privacy policy applies. We only receive the order details needed for accounting and tax (e.g. order number and country), no payment data.</p>
+<p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with a supervisory authority, e.g. the Bavarian Data Protection Authority (BayLDA). Since all data stays on your device, we hold no data about you.</p>
+<p>Last updated: December 2026</p>
+<a class="back" href="index.html#en">← Back to the app page</a>
+</section>
+<section class="doc L" data-l="es" lang="es"><span data-title="Oso ABC – Política de privacidad" hidden></span>
+<h1>Oso ABC – Política de privacidad</h1>
+<h2>Proveedor</h2>
+<p>networks-studio.de<br>c/o Stefan Seibt<br>Muggenthaler Str. 6a<br>82152 Krailling<br>Deutschland<br>Titular: Stefan Seibt<br>networks-studio.de<br>Correo electrónico: contact@networks-studio.de<br>Teléfono: +49 15678 639420<br>NIF-IVA: DE244400124</p>
+<p>El responsable del tratamiento en el sentido del RGPD es el proveedor indicado arriba.</p>
+<p>Oso ABC no recoge datos personales ni transmite nada a nosotros ni a terceros. La app no tiene permiso de Internet, no contiene anuncios, ni seguimiento, ni herramientas de análisis, y no necesita ninguna cuenta.</p>
+<p>Los ajustes (p. ej., el nombre y el mes de nacimiento del niño o la niña, si se han introducido), el progreso y las estadísticas se guardan solo en este dispositivo. Se pueden cambiar en la zona de padres y se borran por completo al desinstalar la app.</p>
+<p>Android puede guardar una copia cifrada de los datos de la app en tu cuenta de Google como parte de la copia de seguridad del dispositivo, si la has activado en los ajustes de Android. Nosotros no tenemos acceso a ella.</p>
+<p>Pasar el progreso: el archivo solo se crea cuando tú lo inicias y se guarda donde tú elijas (p. ej., Google Drive o Descargas).</p>
+<p>Voz: la app usa la síntesis de voz de tu dispositivo. Si eliges una voz marcada como «Internet», el proveedor de la síntesis de voz (p. ej., Google) procesa las frases que se leen. Como mucho contienen el nombre introducido.</p>
+<p>Compra (solo en la versión de Google Play): la compra se gestiona íntegramente a través de Google Play y se aplica la política de privacidad de Google. Solo recibimos los datos del pedido necesarios para la contabilidad y los impuestos (p. ej., número de pedido y país), ningún dato de pago.</p>
+<p>Tienes derecho de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición, así como a presentar una reclamación ante una autoridad de control, p. ej., la autoridad de protección de datos de Baviera (BayLDA). Como todos los datos se quedan en tu dispositivo, no tenemos datos sobre ti.</p>
+<p>Última actualización: diciembre de 2026</p>
+<a class="back" href="index.html#es">← Volver a la app</a>
+</section>
+<section class="doc L" data-l="it" lang="it"><span data-title="Orso ABC – Informativa sulla privacy" hidden></span>
+<h1>Orso ABC – Informativa sulla privacy</h1>
+<h2>Fornitore</h2>
+<p>networks-studio.de<br>c/o Stefan Seibt<br>Muggenthaler Str. 6a<br>82152 Krailling<br>Deutschland<br>Titolare: Stefan Seibt<br>networks-studio.de<br>E-mail: contact@networks-studio.de<br>Telefono: +49 15678 639420<br>Partita IVA: DE244400124</p>
+<p>Il titolare del trattamento ai sensi del GDPR è il fornitore indicato sopra.</p>
+<p>Orso ABC non raccoglie dati personali e non trasmette nulla a noi o a terzi. L’app non ha il permesso Internet, non contiene pubblicità, tracciamento o strumenti di analisi e non richiede alcun account.</p>
+<p>Le impostazioni (ad es. nome e mese di nascita del bambino, se inseriti), i progressi e le statistiche sono salvati solo su questo dispositivo. Si possono modificare nell’area genitori e vengono cancellati completamente disinstallando l’app.</p>
+<p>Android può salvare una copia cifrata dei dati dell’app nel tuo account Google come parte del backup del dispositivo, se lo hai attivato nelle impostazioni di Android. Noi non vi abbiamo accesso.</p>
+<p>Trasferire i progressi: il file viene creato solo quando lo avvii tu e viene salvato dove scegli (ad es. Google Drive o Download).</p>
+<p>Voce: l’app usa la sintesi vocale del tuo dispositivo. Se scegli una voce contrassegnata come «Internet», il fornitore della sintesi vocale (ad es. Google) elabora le frasi lette ad alta voce. Contengono al massimo il nome inserito.</p>
+<p>Acquisto (solo nella versione di Google Play): l’acquisto è gestito interamente da Google Play e si applica l’informativa sulla privacy di Google. Riceviamo solo i dati dell’ordine necessari per contabilità e fisco (ad es. numero d’ordine e paese), nessun dato di pagamento.</p>
+<p>Hai diritto di accesso, rettifica, cancellazione, limitazione del trattamento, portabilità e opposizione, nonché il diritto di proporre reclamo a un’autorità di controllo, ad es. l’autorità per la protezione dei dati della Baviera (BayLDA). Poiché tutti i dati restano sul tuo dispositivo, non deteniamo dati che ti riguardano.</p>
+<p>Ultimo aggiornamento: dicembre 2026</p>
+<a class="back" href="index.html#it">← Torna alla pagina dell'app</a>
 </section></main>
-<footer><div class="wrap"><span>Entwickelt von <a href="../index.html">networks-studio.de</a></span>
-<span class="links"><a href="datenschutz.html">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="mailto:support@networks-studio.de">Kontakt</a></span></div></footer>
+<footer><div class="wrap"><span><span class="L" data-l="de" lang="de">Entwickelt von <a href="../index.html">networks-studio.de</a></span><span class="L" data-l="en" lang="en">Made by <a href="../index.html">networks-studio.de</a></span><span class="L" data-l="es" lang="es">Desarrollado por <a href="../index.html">networks-studio.de</a></span><span class="L" data-l="it" lang="it">Sviluppato da <a href="../index.html">networks-studio.de</a></span></span>
+<span class="links"><span class="L" data-l="de" lang="de"><a href="datenschutz.html#de">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="mailto:support@networks-studio.de">Kontakt</a></span><span class="L" data-l="en" lang="en"><a href="datenschutz.html#en">Privacy</a><a href="../impressum.html">Legal notice</a><a href="mailto:support@networks-studio.de">Contact</a></span><span class="L" data-l="es" lang="es"><a href="datenschutz.html#es">Privacidad</a><a href="../impressum.html">Aviso legal</a><a href="mailto:support@networks-studio.de">Contacto</a></span><span class="L" data-l="it" lang="it"><a href="datenschutz.html#it">Privacy</a><a href="../impressum.html">Note legali</a><a href="mailto:support@networks-studio.de">Contatto</a></span></span></div></footer>
 </body></html>

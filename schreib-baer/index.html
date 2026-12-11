@@ -4,6 +4,7 @@
 <meta name="description" content="Spielend das ABC lernen mit dem Bären – ohne Werbung, ohne Internet.">
 <meta name="theme-color" content="#DDF1FF">
 <link rel="icon" href="icon.png" type="image/png">
+<link rel="alternate" hreflang="de" href="#de"><link rel="alternate" hreflang="en" href="#en"><link rel="alternate" hreflang="es" href="#es"><link rel="alternate" hreflang="it" href="#it">
 <style>
 @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
@@ -13,7 +14,11 @@
 body{margin:0;font-family:Fredoka,'Comic Sans MS',system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--sky);line-height:1.5;overflow-x:hidden}
 a{color:inherit}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-.bar{padding-top:1rem;padding-bottom:1rem}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap}
+.pill{background:#fff;border-radius:99rem;padding:.35rem 1rem;text-decoration:none;font-weight:600;box-shadow:0 .25rem 0 var(--shadow)}
+.pill[aria-current]{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #0D1424}
+.pill .lc{display:none}
 .brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.35rem;text-decoration:none}
 .hero{position:relative;text-align:center;padding:1.5rem 0 9rem;overflow:hidden}
 .hero>.wrap{position:relative;z-index:1}
@@ -50,8 +55,19 @@ footer{background:var(--green);color:#fff;padding:1.2rem 0 2rem;font-weight:600}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 footer .links a{margin-left:1.2rem}
 @media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5.5rem;height:5.5rem;right:.8rem;top:13.5rem}.abc{font-size:2rem;top:14rem;left:4%}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
+@media (max-width:640px){.bar{flex-wrap:nowrap;gap:.6rem}.brand{font-size:1.15rem;min-width:0;white-space:nowrap}.brand svg{width:36px;height:36px;flex:none}.pills{flex-wrap:nowrap;gap:.35rem}.pill{padding:.35rem .65rem}.pill .ln{display:none}.pill .lc{display:inline}}
 @media (prefers-reduced-motion:reduce){.bear{animation:none}}
-</style></head>
+html[data-l] .L{display:none}
+html[data-l=de] .L[data-l=de],html[data-l=en] .L[data-l=en],html[data-l=es] .L[data-l=es],html[data-l=it] .L[data-l=it]{display:block}
+html[data-l=de] span.L[data-l=de],html[data-l=en] span.L[data-l=en],html[data-l=es] span.L[data-l=es],html[data-l=it] span.L[data-l=it]{display:inline}
+</style>
+<script>(()=>{const L=["de","en","es","it"],h=document.documentElement;
+const pick=()=>{const a=location.hash.slice(1),b=(navigator.language||'de').slice(0,2);return L.includes(a)?a:L.includes(b)?b:'en'};
+const set=()=>{const l=pick();h.dataset.l=l;h.lang=l;document.querySelectorAll('.pill').forEach(p=>p.toggleAttribute('aria-current',p.hash==='#'+l));
+document.querySelectorAll('[data-href]').forEach(a=>a.href=a.dataset.href+'#'+l);const t=document.querySelector('.L[data-l='+l+'] [data-title]');if(t)document.title=t.dataset.title};
+const l0=pick();h.dataset.l=l0;h.lang=l0;addEventListener('DOMContentLoaded',set);
+// Sprachwechsel lädt die Seite neu: Browser erkennen die Sprache nur beim Laden und bieten sonst die falsche Übersetzung an.
+addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.reload()}})})();</script></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bear" viewBox="0 0 120 120">
       <circle cx="28" cy="28" r="16" fill="#C68B59"/><circle cx="28" cy="28" r="8" fill="#F2C9A0"/>
       <circle cx="92" cy="28" r="16" fill="#C68B59"/><circle cx="92" cy="28" r="8" fill="#F2C9A0"/>
@@ -63,7 +79,9 @@ footer .links a{margin-left:1.2rem}
       <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
       <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
     </symbol></defs></svg>
-<div class="wrap bar"><a class="brand" href="index.html"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>Schreib-Bär</a></div>
+<div class="wrap bar"><a class="brand" href="index.html" data-href="index.html"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg><span class="L" data-l="de" lang="de">Schreib-Bär</span><span class="L" data-l="en" lang="en">ABC Bear</span><span class="L" data-l="es" lang="es">Oso ABC</span><span class="L" data-l="it" lang="it">Orso ABC</span></a>
+<nav class="pills"><a class="pill" href="#de" hreflang="de" lang="de" title="Deutsch"><span class="ln">Deutsch</span><span class="lc" aria-label="Deutsch">DE</span></a><a class="pill" href="#en" hreflang="en" lang="en" title="English"><span class="ln">English</span><span class="lc" aria-label="English">EN</span></a><a class="pill" href="#es" hreflang="es" lang="es" title="Español"><span class="ln">Español</span><span class="lc" aria-label="Español">ES</span></a><a class="pill" href="#it" hreflang="it" lang="it" title="Italiano"><span class="ln">Italiano</span><span class="lc" aria-label="Italiano">IT</span></a></nav></div>
+<div class="L" data-l="de" lang="de"><span data-title="Schreib-Bär: ABC für Kinder" hidden></span>
 <section class="hero"><svg class="sun" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
 <div class="abc" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
 <div class="wrap"><div class="bubble"><h1>Schreib-Bär</h1><p>Spielend das ABC lernen mit dem Bären – ohne Werbung, ohne Internet.</p></div>
@@ -81,7 +99,64 @@ footer .links a{margin-left:1.2rem}
 <ul><li>Keine Werbung, kein Tracking, kein Konto</li><li>Die App hat keine Internet-Berechtigung und sammelt keine Daten. Alles bleibt auf dem Gerät.</li><li>Die Sprachausgabe nutzt die Stimme deines Geräts</li></ul></div>
 <div class="card wide"><h3><i style="background:#F2A600"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Kostenlos testen</h3>
 <p>Spiel kostenlos bis zum ersten erreichten Wochenziel, höchstens 7 Runden. Danach schaltest du das ganze Spiel mit einem einmaligen Kauf frei – ohne Abo, für immer.</p></div>
-</div></div></section>
-<footer><div class="wrap"><span>Entwickelt von <a href="../index.html">networks-studio.de</a></span>
-<span class="links"><a href="datenschutz.html">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="mailto:support@networks-studio.de">Kontakt</a></span></div></footer>
+</div></div></section></div>
+<div class="L" data-l="en" lang="en"><span data-title="ABC Bear: Alphabet for Kids" hidden></span>
+<section class="hero"><svg class="sun" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
+<div class="abc" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+<div class="wrap"><div class="bubble"><h1>ABC Bear</h1><p>Kids learn the alphabet with a friendly bear – no ads, works offline.</p></div>
+<svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
+<span class="soon">Coming soon to Google Play</span></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="ground"><div class="wrap"><p class="intro">ABC Bear gets children aged 4 to 6 excited about letters. A friendly bear reads out every task, praises and encourages – so even a child who can't read yet can play all alone.</p></div></div>
+<section class="sec"><div class="wrap"><div class="cards">
+<div class="card"><h3><i style="background:#3A86FF"><svg viewBox="0 0 24 24"><path d="M6 19L12 5l6 14M8.5 13.5h7"/></svg></i>Play and learn</h3>
+<ul><li>The alphabet in four parts: A–G, H–P, Q–W, X–Z – every activity in 5 levels</li><li>What's missing? Find the gap in a row of letters</li><li>In order: put letters in the right alphabetical order</li><li>Find it: the bear says a letter, the child taps it</li><li>Trace: write letters with a finger – with a starting dot, an arrow and the right order of strokes</li><li>Color in: color big letters with a finger</li><li>Big and small: find the small letter that goes with the capital</li><li>Answers by holding briefly – accidental taps don't count</li></ul></div>
+<div class="card"><h3><i style="background:#FF7A45"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></i>Rewards that motivate</h3>
+<ul><li>The ABC chain: every letter learned lights up as a colorful bead</li><li>Stars for every right answer and a sticker album with 56 stickers</li><li>The honey pot: a weekly goal that fills up with every round – with a reward you choose, if you like</li><li>The home screen changes with the seasons, with gentle nature sounds</li></ul></div>
+<div class="card"><h3><i style="background:#8E5CF6"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 15c2.8-.6 6 .8 6 4.5"/></svg></i>For parents</h3>
+<ul><li>Protected parents' area (the device's screen lock or a math question for grown-ups)</li><li>Set the difficulty automatically by age, or choose it yourself</li><li>Limit daily playtime, set the number of tasks, switch activities on and off</li><li>Statistics: which letters go well and which still need practice, with suggestions for the right level</li><li>Move progress to another device – with a file, e.g. via your Google Drive</li></ul></div>
+<div class="card"><h3><i style="background:#2BB0A6"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Safe and ad-free</h3>
+<ul><li>No ads, no tracking, no account</li><li>The app has no internet permission and collects no data. Everything stays on the device.</li><li>Speech uses your device's own voice</li></ul></div>
+<div class="card wide"><h3><i style="background:#F2A600"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Try it for free</h3>
+<p>Play for free until the first weekly goal is reached, at most 7 rounds. After that, unlock the whole game with a one-time purchase – no subscription, forever.</p></div>
+</div></div></section></div>
+<div class="L" data-l="es" lang="es"><span data-title="Oso ABC: abecedario para niños" hidden></span>
+<section class="hero"><svg class="sun" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
+<div class="abc" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+<div class="wrap"><div class="bubble"><h1>Oso ABC</h1><p>Aprende el abecedario con un oso simpático: sin anuncios y sin Internet.</p></div>
+<svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
+<span class="soon">Próximamente en Google Play</span></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="ground"><div class="wrap"><p class="intro">Oso ABC despierta en niños y niñas de 4 a 6 años las ganas de aprender las letras. Un oso simpático dice cada tarea en voz alta, felicita y anima, así que incluso quien aún no sabe leer puede jugar sin ayuda.</p></div></div>
+<section class="sec"><div class="wrap"><div class="cards">
+<div class="card"><h3><i style="background:#3A86FF"><svg viewBox="0 0 24 24"><path d="M6 19L12 5l6 14M8.5 13.5h7"/></svg></i>Jugar y aprender</h3>
+<ul><li>El abecedario español completo, con la Ñ, en cuatro partes: A–G, H–P, Q–W, X–Z, cada actividad en 5 niveles</li><li>¿Qué falta? Encontrar el hueco en una fila de letras</li><li>Ordenar: poner las letras en el orden del abecedario</li><li>Encontrar: el oso dice una letra y hay que tocarla</li><li>Repasar: escribir letras con el dedo, con punto de inicio, flecha y el orden correcto de los trazos</li><li>Colorear: colorear letras grandes con el dedo</li><li>Mayúsculas y minúsculas: encontrar la minúscula que va con cada mayúscula</li><li>Se responde manteniendo el dedo un momento: los toques sin querer no cuentan</li></ul></div>
+<div class="card"><h3><i style="background:#FF7A45"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></i>Premios que motivan</h3>
+<ul><li>La cadena ABC: cada letra aprendida se ilumina como una perla de colores</li><li>Estrellas por cada respuesta correcta y un álbum con 56 pegatinas</li><li>El tarro de miel: una meta semanal que se llena con cada ronda, si quieres con un premio que eliges tú</li><li>La pantalla de inicio cambia con las estaciones, con suaves sonidos de la naturaleza</li></ul></div>
+<div class="card"><h3><i style="background:#8E5CF6"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 15c2.8-.6 6 .8 6 4.5"/></svg></i>Para padres y madres</h3>
+<ul><li>Zona de padres protegida (bloqueo de pantalla del dispositivo o una cuenta para adultos)</li><li>Dificultad automática según la edad o ajustada a mano</li><li>Limitar el tiempo de juego diario, elegir el número de tareas y activar o desactivar actividades</li><li>Estadísticas: qué letras salen bien y cuáles hay que practicar, con sugerencias del nivel adecuado</li><li>Pasar la partida a otro dispositivo con un archivo, por ejemplo a través de Google Drive</li></ul></div>
+<div class="card"><h3><i style="background:#2BB0A6"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Seguro y sin anuncios</h3>
+<ul><li>Sin anuncios, sin seguimiento, sin cuenta</li><li>La app no tiene permiso de Internet y no recoge datos. Todo se queda en el dispositivo.</li><li>La voz es la del propio dispositivo</li></ul></div>
+<div class="card wide"><h3><i style="background:#F2A600"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Pruébalo gratis</h3>
+<p>Juega gratis hasta alcanzar la primera meta semanal, como máximo 7 rondas. Después desbloqueas el juego completo con una única compra, sin suscripción y para siempre.</p></div>
+</div></div></section></div>
+<div class="L" data-l="it" lang="it"><span data-title="Orso ABC: alfabeto per bambini" hidden></span>
+<section class="hero"><svg class="sun" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
+<div class="abc" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+<div class="wrap"><div class="bubble"><h1>Orso ABC</h1><p>Impara l'alfabeto con un orso simpatico: senza pubblicità, senza Internet.</p></div>
+<svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
+<span class="soon">Prossimamente su Google Play</span></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="ground"><div class="wrap"><p class="intro">Orso ABC fa venire ai bambini dai 4 ai 6 anni la voglia di imparare le lettere. Un orso simpatico legge ad alta voce ogni esercizio, loda e incoraggia: così anche chi non sa ancora leggere può giocare da solo.</p></div></div>
+<section class="sec"><div class="wrap"><div class="cards">
+<div class="card"><h3><i style="background:#3A86FF"><svg viewBox="0 0 24 24"><path d="M6 19L12 5l6 14M8.5 13.5h7"/></svg></i>Giocare e imparare</h3>
+<ul><li>L'alfabeto in quattro parti: A–G, H–P, Q–W, X–Z, ogni attività in 5 livelli</li><li>Cosa manca? Trovare lo spazio vuoto in una fila di lettere</li><li>In ordine: mettere le lettere nell'ordine dell'alfabeto</li><li>Trova: l'orso dice una lettera, il bambino la tocca</li><li>Ripassa: scrivere le lettere con il dito, con punto di partenza, freccia e l'ordine giusto dei tratti</li><li>Colora: colorare lettere grandi con il dito</li><li>Grande e piccola: trovare la minuscola che va con la maiuscola</li><li>Si risponde tenendo premuto un attimo: i tocchi per sbaglio non contano</li></ul></div>
+<div class="card"><h3><i style="background:#FF7A45"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></i>Premi che motivano</h3>
+<ul><li>La catena ABC: ogni lettera imparata si accende come una perlina colorata</li><li>Stelle per ogni risposta giusta e un album con 56 adesivi</li><li>Il vasetto di miele: un obiettivo settimanale che si riempie a ogni partita, se vuoi con un premio scelto da te</li><li>La schermata iniziale cambia con le stagioni, con leggeri suoni della natura</li></ul></div>
+<div class="card"><h3><i style="background:#8E5CF6"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 15c2.8-.6 6 .8 6 4.5"/></svg></i>Per i genitori</h3>
+<ul><li>Area genitori protetta (blocco schermo del dispositivo o un calcolo per adulti)</li><li>Difficoltà automatica in base all'età o impostata a mano</li><li>Limitare il tempo di gioco giornaliero, scegliere il numero di esercizi, attivare e disattivare le attività</li><li>Statistiche: quali lettere riescono bene e quali vanno ancora esercitate, con suggerimenti sul livello adatto</li><li>Trasferire i progressi su un altro dispositivo con un file, per esempio tramite Google Drive</li></ul></div>
+<div class="card"><h3><i style="background:#2BB0A6"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Sicuro e senza pubblicità</h3>
+<ul><li>Niente pubblicità, niente tracciamento, nessun account</li><li>L'app non ha il permesso Internet e non raccoglie dati. Tutto resta sul dispositivo.</li><li>La voce è quella del dispositivo</li></ul></div>
+<div class="card wide"><h3><i style="background:#F2A600"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Provalo gratis</h3>
+<p>Gioca gratis fino al primo obiettivo settimanale, al massimo 7 partite. Poi sblocchi tutto il gioco con un unico acquisto: senza abbonamento, per sempre.</p></div>
+</div></div></section></div>
+<footer><div class="wrap"><span><span class="L" data-l="de" lang="de">Entwickelt von <a href="../index.html">networks-studio.de</a></span><span class="L" data-l="en" lang="en">Made by <a href="../index.html">networks-studio.de</a></span><span class="L" data-l="es" lang="es">Desarrollado por <a href="../index.html">networks-studio.de</a></span><span class="L" data-l="it" lang="it">Sviluppato da <a href="../index.html">networks-studio.de</a></span></span>
+<span class="links"><span class="L" data-l="de" lang="de"><a href="datenschutz.html#de">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="mailto:support@networks-studio.de">Kontakt</a></span><span class="L" data-l="en" lang="en"><a href="datenschutz.html#en">Privacy</a><a href="../impressum.html">Legal notice</a><a href="mailto:support@networks-studio.de">Contact</a></span><span class="L" data-l="es" lang="es"><a href="datenschutz.html#es">Privacidad</a><a href="../impressum.html">Aviso legal</a><a href="mailto:support@networks-studio.de">Contacto</a></span><span class="L" data-l="it" lang="it"><a href="datenschutz.html#it">Privacy</a><a href="../impressum.html">Note legali</a><a href="mailto:support@networks-studio.de">Contatto</a></span></span></div></footer>
 </body></html>
