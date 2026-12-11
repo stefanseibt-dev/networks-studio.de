@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schreib-Bär – Datenschutzerklärung</title>
+<meta name="description" content="Spielend das ABC lernen mit dem Bären – ohne Werbung, ohne Internet.">
+<meta name="theme-color" content="#DDF1FF">
+<link rel="icon" href="icon.png" type="image/png">
+<style>
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+:root{--sky:#DDF1FF;--ink:#1F2A44;--soft:#4A5878;--blue:#3A86FF;--blue2:#2563D9;--green:#6CC46A;--shadow:#C9DCEC}
+*{box-sizing:border-box}
+body{margin:0;font-family:Fredoka,'Comic Sans MS',system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--sky);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.bar{padding-top:1rem;padding-bottom:1rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.35rem;text-decoration:none}
+.hero{position:relative;text-align:center;padding:1.5rem 0 9rem;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+.sun{position:absolute;right:max(1.5rem,7%);top:1.2rem;width:9rem;height:9rem}
+.abc{position:absolute;left:6%;top:2rem;font-weight:700;font-size:3rem;letter-spacing:.3rem;color:#fff;opacity:.9;transform:rotate(-8deg)}
+.abc span:nth-child(1){color:#3A86FF}.abc span:nth-child(2){color:#8E5CF6}.abc span:nth-child(3){color:#2BB0A6}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:9rem}
+.bubble{position:relative;display:inline-block;background:#fff;border-radius:2rem;padding:1.2rem 1.8rem;max-width:40rem;box-shadow:0 .4rem 0 var(--shadow);margin:0 0 1.6rem}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-1rem;margin-left:-1rem;border:1rem solid transparent;border-bottom:0;border-top-color:#fff}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 .4rem;font-weight:700}
+.hero .bubble p{margin:0;font-size:1.2rem;color:var(--soft)}
+.bear{display:block;margin:0 auto 1.4rem;width:9.5rem;height:9.5rem;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.5rem) rotate(-2deg)}}
+.cta{display:inline-flex;align-items:center;gap:.7rem;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem;padding:.9rem 2rem;border-radius:99rem;box-shadow:0 .45rem 0 var(--blue2)}
+.soon{display:inline-block;background:#fff;border-radius:99rem;padding:.7rem 1.6rem;font-weight:600;box-shadow:0 .35rem 0 var(--shadow)}
+.intro{background:#fff;border-radius:2rem;padding:1.6rem 2rem;font-size:1.2rem;box-shadow:0 .4rem 0 var(--shadow);margin:-3rem auto 0;position:relative;max-width:46rem;text-align:center}
+.ground{background:var(--green);padding-bottom:3rem}
+.sec{padding:2.5rem 0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{background:#fff;border-radius:1.8rem;padding:1.4rem 1.6rem;box-shadow:0 .4rem 0 var(--shadow)}
+.card h3{display:flex;align-items:center;gap:.7rem;margin:0 0 .6rem;font-size:1.3rem;font-weight:700}
+.card h3 i{flex:0 0 2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center}
+.card h3 svg{width:1.4rem;height:1.4rem;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card ul{margin:0;padding-left:1.1rem;color:var(--soft)}
+.card li{margin:.25rem 0}
+.card p{margin:0;color:var(--soft)}
+.card.wide{grid-column:1/-1;background:#FFF6E0;box-shadow:0 .4rem 0 #EBD59F}
+.doc{background:#fff;border-radius:2rem;padding:1.6rem 2rem 2rem;box-shadow:0 .4rem 0 var(--shadow);margin:1rem auto 3rem;max-width:48rem}
+.doc h1{font-size:1.9rem;margin:.2rem 0 1rem;line-height:1.2}
+.doc h2{font-size:1.25rem;margin:1.6rem 0 .4rem}
+.doc p{color:var(--soft)}
+.back{display:inline-block;margin-top:1rem;font-weight:600}
+footer{background:var(--green);color:#fff;padding:1.2rem 0 2rem;font-weight:600}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer .links a{margin-left:1.2rem}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5.5rem;height:5.5rem;right:.8rem;top:13.5rem}.abc{font-size:2rem;top:14rem;left:4%}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
+@media (prefers-reduced-motion:reduce){.bear{animation:none}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bear" viewBox="0 0 120 120">
+      <circle cx="28" cy="28" r="16" fill="#C68B59"/><circle cx="28" cy="28" r="8" fill="#F2C9A0"/>
+      <circle cx="92" cy="28" r="16" fill="#C68B59"/><circle cx="92" cy="28" r="8" fill="#F2C9A0"/>
+      <circle cx="60" cy="64" r="44" fill="#C68B59"/>
+      <ellipse cx="60" cy="82" rx="21" ry="16" fill="#F2C9A0"/>
+      <circle cx="43" cy="58" r="5" fill="#1F2A44"/><circle cx="77" cy="58" r="5" fill="#1F2A44"/>
+      <circle cx="45" cy="56" r="1.6" fill="#fff"/><circle cx="79" cy="56" r="1.6" fill="#fff"/>
+      <circle cx="32" cy="74" r="6" fill="#FF9AA2" opacity=".7"/><circle cx="88" cy="74" r="6" fill="#FF9AA2" opacity=".7"/>
+      <ellipse cx="60" cy="75" rx="7" ry="5" fill="#1F2A44"/>
+      <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+    </symbol></defs></svg>
+<div class="wrap bar"><a class="brand" href="index.html"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>Schreib-Bär</a></div>
+<main class="wrap"><section class="doc">
+<h1>Schreib-Bär – Datenschutzerklärung</h1>
+<h2>Anbieter</h2>
+<p>networks-studio.de<br>c/o Stefan Seibt<br>Muggenthaler Str. 6a<br>82152 Krailling<br>Deutschland<br>Inhaber: Stefan Seibt<br>networks-studio.de<br>E-Mail: contact@networks-studio.de<br>Telefon: +49 15678 639420<br>USt-IdNr.: DE244400124</p>
+<p>Verantwortlich im Sinne der DSGVO ist der oben genannte Anbieter.</p>
+<p>Schreib-Bär erhebt keine personenbezogenen Daten und überträgt nichts an uns oder an Dritte. Die App hat keine Internet-Berechtigung, enthält keine Werbung, kein Tracking und keine Analyse-Werkzeuge und braucht kein Konto.</p>
+<p>Einstellungen (z. B. Vorname und Geburtsmonat des Kindes, falls eingetragen), Spielstand und Statistik werden nur auf diesem Gerät gespeichert. Du kannst sie im Elternbereich ändern; beim Deinstallieren der App werden sie vollständig gelöscht.</p>
+<p>Android kann App-Daten im Rahmen der Gerätesicherung verschlüsselt in deinem Google-Konto sichern, wenn du das in den Android-Einstellungen eingeschaltet hast. Darauf haben wir keinen Zugriff.</p>
+<p>Spielstand übertragen: Die Datei entsteht nur, wenn du das selbst auslöst, und wird dort gespeichert, wo du sie ablegst (z. B. Google Drive oder Downloads).</p>
+<p>Sprachausgabe: Die App nutzt die Sprachausgabe deines Geräts. Wählst du eine als „Internet“ gekennzeichnete Stimme, verarbeitet der Anbieter der Sprachausgabe (z. B. Google) die vorgelesenen Sätze. Diese enthalten höchstens den eingetragenen Vornamen.</p>
+<p>Kauf (nur in der Version aus Google Play): Der Kauf wird vollständig über Google Play abgewickelt, es gilt die Datenschutzerklärung von Google. Wir erhalten nur die für Abrechnung und Steuer nötigen Bestellangaben (z. B. Bestellnummer und Land), keine Zahlungsdaten.</p>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, sich bei einer Aufsichtsbehörde zu beschweren, z. B. beim Bayerischen Landesamt für Datenschutzaufsicht. Da alle Daten auf deinem Gerät bleiben, liegen bei uns keine Daten zu deiner Person vor.</p>
+<p>Stand: Dezember 2026</p>
+<a class="back" href="index.html">← Zur App-Seite</a>
+</section></main>
+<footer><div class="wrap"><span>Entwickelt von <a href="../index.html">networks-studio.de</a></span>
+<span class="links"><a href="datenschutz.html">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="mailto:support@networks-studio.de">Kontakt</a></span></div></footer>
+</body></html>
