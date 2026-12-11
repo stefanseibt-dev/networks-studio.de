@@ -34,6 +34,9 @@ a{color:inherit}
 .cloud.c3{left:30%;top:13rem;width:7rem;animation-duration:50s;animation-delay:-35s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(140px)}}
 .hero>.wrap{position:relative;z-index:1}
+/* „1×1“ wie das „ABC“ auf der Seite zum Schreib-Bär */
+.times{position:absolute;left:6%;top:12rem;font-weight:700;font-size:3rem;letter-spacing:.2rem;opacity:.9;transform:rotate(-8deg)}
+.times span:nth-child(1){color:#3A86FF}.times span:nth-child(2){color:#FF7A45}.times span:nth-child(3){color:#2BB0A6}
 .birds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .bird{position:absolute;left:0;width:3.2rem;height:1.6rem}.bird svg{width:100%;height:100%;overflow:visible}
 @media (prefers-reduced-motion:reduce){.cloud,.sun .core,.sun .glow{animation:none}}
@@ -85,7 +88,7 @@ footer .links a{margin-left:1.2rem}
 /* Sprachwahl: ohne JavaScript stehen alle Sprachen untereinander */
 html[data-l] .L{display:none}
 html[data-l=de] .L[data-l=de],html[data-l=en] .L[data-l=en],html[data-l=es] .L[data-l=es],html[data-l=it] .L[data-l=it]{display:block}
-@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5.5rem;height:5.5rem;right:.8rem;top:13.5rem}.cloud.c1{width:7rem;top:15rem;left:2%}.cloud.c2{left:62%;top:21rem;width:5.5rem}.cloud.c3{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5.5rem;height:5.5rem;right:.8rem;top:13.5rem}.cloud.c1{width:7rem;top:3rem;left:2%}.times{font-size:2rem;top:14rem;left:4%}.cloud.c2{left:62%;top:21rem;width:5.5rem}.cloud.c3{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
 @media (prefers-reduced-motion:reduce){.bear{animation:none}html{scroll-behavior:auto}}
 </style>
 <script>(()=>{const L=["de","en","es","it"],h=document.documentElement;

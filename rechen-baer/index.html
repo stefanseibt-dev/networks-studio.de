@@ -34,6 +34,9 @@ a{color:inherit}
 .cloud.c3{left:30%;top:13rem;width:7rem;animation-duration:50s;animation-delay:-35s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(140px)}}
 .hero>.wrap{position:relative;z-index:1}
+/* „1×1“ wie das „ABC“ auf der Seite zum Schreib-Bär */
+.times{position:absolute;left:6%;top:12rem;font-weight:700;font-size:3rem;letter-spacing:.2rem;opacity:.9;transform:rotate(-8deg)}
+.times span:nth-child(1){color:#3A86FF}.times span:nth-child(2){color:#FF7A45}.times span:nth-child(3){color:#2BB0A6}
 .birds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .bird{position:absolute;left:0;width:3.2rem;height:1.6rem}.bird svg{width:100%;height:100%;overflow:visible}
 @media (prefers-reduced-motion:reduce){.cloud,.sun .core,.sun .glow{animation:none}}
@@ -85,7 +88,7 @@ footer .links a{margin-left:1.2rem}
 /* Sprachwahl: ohne JavaScript stehen alle Sprachen untereinander */
 html[data-l] .L{display:none}
 html[data-l=de] .L[data-l=de],html[data-l=en] .L[data-l=en],html[data-l=es] .L[data-l=es],html[data-l=it] .L[data-l=it]{display:block}
-@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5.5rem;height:5.5rem;right:.8rem;top:13.5rem}.cloud.c1{width:7rem;top:15rem;left:2%}.cloud.c2{left:62%;top:21rem;width:5.5rem}.cloud.c3{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.sun{width:5.5rem;height:5.5rem;right:.8rem;top:13.5rem}.cloud.c1{width:7rem;top:3rem;left:2%}.times{font-size:2rem;top:14rem;left:4%}.cloud.c2{left:62%;top:21rem;width:5.5rem}.cloud.c3{display:none}.intro,.doc{padding:1.3rem 1.2rem}footer .links a{margin-left:.8rem}}
 @media (prefers-reduced-motion:reduce){.bear{animation:none}html{scroll-behavior:auto}}
 </style>
 <script>(()=>{const L=["de","en","es","it"],h=document.documentElement;
@@ -113,6 +116,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <svg class="sky cloud c1" viewBox="0 0 240 90" aria-hidden="true"><ellipse cx="100" cy="56" rx="90" ry="34" fill="#fff"/><ellipse cx="160" cy="36" rx="60" ry="34" fill="#fff"/></svg>
 <svg class="sky cloud c2" viewBox="0 0 170 60" aria-hidden="true"><ellipse cx="72" cy="32" rx="70" ry="26" fill="#fff"/><ellipse cx="117" cy="22" rx="42" ry="22" fill="#fff"/></svg>
 <svg class="sky cloud c3" viewBox="0 0 130 45" aria-hidden="true"><ellipse cx="57" cy="24" rx="55" ry="20" fill="#fff" opacity=".85"/><ellipse cx="87" cy="20" rx="34" ry="18" fill="#fff" opacity=".85"/></svg>
+<div class="times" aria-hidden="true"><span>1</span><span>×</span><span>1</span></div>
 <div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Rechen-Bär</h1><p>Spielend rechnen lernen mit dem Bären – ohne Werbung, ohne Internet.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
@@ -144,6 +148,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <svg class="sky cloud c1" viewBox="0 0 240 90" aria-hidden="true"><ellipse cx="100" cy="56" rx="90" ry="34" fill="#fff"/><ellipse cx="160" cy="36" rx="60" ry="34" fill="#fff"/></svg>
 <svg class="sky cloud c2" viewBox="0 0 170 60" aria-hidden="true"><ellipse cx="72" cy="32" rx="70" ry="26" fill="#fff"/><ellipse cx="117" cy="22" rx="42" ry="22" fill="#fff"/></svg>
 <svg class="sky cloud c3" viewBox="0 0 130 45" aria-hidden="true"><ellipse cx="57" cy="24" rx="55" ry="20" fill="#fff" opacity=".85"/><ellipse cx="87" cy="20" rx="34" ry="18" fill="#fff" opacity=".85"/></svg>
+<div class="times" aria-hidden="true"><span>1</span><span>×</span><span>1</span></div>
 <div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Math Bear</h1><p>Kids learn numbers and math with a friendly bear – no ads, works offline.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
@@ -175,6 +180,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <svg class="sky cloud c1" viewBox="0 0 240 90" aria-hidden="true"><ellipse cx="100" cy="56" rx="90" ry="34" fill="#fff"/><ellipse cx="160" cy="36" rx="60" ry="34" fill="#fff"/></svg>
 <svg class="sky cloud c2" viewBox="0 0 170 60" aria-hidden="true"><ellipse cx="72" cy="32" rx="70" ry="26" fill="#fff"/><ellipse cx="117" cy="22" rx="42" ry="22" fill="#fff"/></svg>
 <svg class="sky cloud c3" viewBox="0 0 130 45" aria-hidden="true"><ellipse cx="57" cy="24" rx="55" ry="20" fill="#fff" opacity=".85"/><ellipse cx="87" cy="20" rx="34" ry="18" fill="#fff" opacity=".85"/></svg>
+<div class="times" aria-hidden="true"><span>1</span><span>×</span><span>1</span></div>
 <div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Oso Matemático</h1><p>Aprende a contar y hacer cuentas con un oso simpático, sin anuncios.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
@@ -206,6 +212,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <svg class="sky cloud c1" viewBox="0 0 240 90" aria-hidden="true"><ellipse cx="100" cy="56" rx="90" ry="34" fill="#fff"/><ellipse cx="160" cy="36" rx="60" ry="34" fill="#fff"/></svg>
 <svg class="sky cloud c2" viewBox="0 0 170 60" aria-hidden="true"><ellipse cx="72" cy="32" rx="70" ry="26" fill="#fff"/><ellipse cx="117" cy="22" rx="42" ry="22" fill="#fff"/></svg>
 <svg class="sky cloud c3" viewBox="0 0 130 45" aria-hidden="true"><ellipse cx="57" cy="24" rx="55" ry="20" fill="#fff" opacity=".85"/><ellipse cx="87" cy="20" rx="34" ry="18" fill="#fff" opacity=".85"/></svg>
+<div class="times" aria-hidden="true"><span>1</span><span>×</span><span>1</span></div>
 <div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Orso Matematico</h1><p>Impara a contare e fare i conti con un orso simpatico, senza pubblicità.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
