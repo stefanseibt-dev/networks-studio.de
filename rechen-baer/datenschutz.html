@@ -14,11 +14,15 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:Fredoka,'Comic Sans MS',system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--sky);line-height:1.5;overflow-x:hidden}
 a{color:inherit}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.35rem;text-decoration:none}
 .pills{display:flex;gap:.5rem;flex-wrap:wrap}
 .pill{background:#fff;border-radius:99rem;padding:.35rem 1rem;text-decoration:none;font-weight:600;box-shadow:0 .25rem 0 var(--shadow)}
 .pill[aria-current]{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #0D1424}
+.pill .lc{display:none}
+/* Handy: Sprachkürzel statt Namen, damit Logo und Sprachwahl in eine Zeile passen */
+@media (max-width:640px){.bar{flex-wrap:nowrap;gap:.6rem}.brand{font-size:1.15rem;min-width:0}.brand svg{width:36px;height:36px;flex:none}.pills{flex-wrap:nowrap;gap:.35rem}.pill{padding:.35rem .65rem}.pill .ln{display:none}.pill .lc{display:inline}.brand{white-space:nowrap}}
+@media (max-width:480px){.brand>span{display:none!important}}
 .hero{position:relative;text-align:center;padding:1.5rem 0 9rem;overflow:hidden}
 .sky{position:absolute;pointer-events:none;overflow:visible}
 .sun{right:max(1.5rem,7%);top:1.2rem;width:9rem;height:9rem}
@@ -103,7 +107,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
       <path d="M50 86 Q60 95 70 86" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
     </symbol></defs></svg>
 <div class="wrap bar"><a class="brand" href="index.html" data-href="index.html"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg><span class="L" data-l="de">Rechen-Bär</span><span class="L" data-l="en">Math Bear</span><span class="L" data-l="es">Oso Matemático</span><span class="L" data-l="it">Orso Matematico</span></a>
-<nav class="pills"><a class="pill" href="#de" hreflang="de">Deutsch</a><a class="pill" href="#en" hreflang="en">English</a><a class="pill" href="#es" hreflang="es">Español</a><a class="pill" href="#it" hreflang="it">Italiano</a></nav></div>
+<nav class="pills"><a class="pill" href="#de" hreflang="de" lang="de" title="Deutsch"><span class="ln">Deutsch</span><span class="lc" aria-label="Deutsch">DE</span></a><a class="pill" href="#en" hreflang="en" lang="en" title="English"><span class="ln">English</span><span class="lc" aria-label="English">EN</span></a><a class="pill" href="#es" hreflang="es" lang="es" title="Español"><span class="ln">Español</span><span class="lc" aria-label="Español">ES</span></a><a class="pill" href="#it" hreflang="it" lang="it" title="Italiano"><span class="ln">Italiano</span><span class="lc" aria-label="Italiano">IT</span></a></nav></div>
 <main class="wrap"><section class="doc L" id="de" data-l="de" lang="de"><span data-title="Rechen-Bär – Datenschutzerklärung" hidden></span>
 <h1>Rechen-Bär – Datenschutzerklärung</h1>
 <h2>Anbieter</h2>
