@@ -49,6 +49,8 @@ a{color:inherit}
 @keyframes bob{50%{transform:translateY(-.5rem) rotate(-2deg)}}
 .cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.7rem;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;font-size:1.35rem;padding:.9rem 2rem;border-radius:99rem;box-shadow:0 .45rem 0 var(--orange2)}
 .badge{position:relative;z-index:1;display:inline-block;padding:.9rem;line-height:0}
+.stores{display:flex;justify-content:center;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;position:relative;z-index:1}
+.soon{display:inline-block;background:#fff;border-radius:99rem;padding:.7rem 1.6rem;font-weight:600;color:#3D4B6B;box-shadow:0 .35rem 0 #C9DCEC}
 .badge img{height:4.2rem;width:auto}
 .cta:active{transform:translateY(.3rem);box-shadow:0 .15rem 0 var(--orange2)}
 .cta svg{width:1.4rem;height:1.4rem}
@@ -120,7 +122,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Rechen-Bär</h1><p>Spielend rechnen lernen mit dem Bären – ohne Werbung, ohne Internet.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
-<a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=de"><img src="img/play-de.png" width="239" height="71" alt="Jetzt bei Google Play"></a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=de"><img src="img/play-de.png" width="239" height="71" alt="Jetzt bei Google Play"></a><span class="soon">Bald im App Store</span></div></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
 <div class="ground"><div class="wrap"><p class="intro">Rechen-Bär macht Kindern zwischen 3 und 8 Jahren Lust auf Zahlen. Ein freundlicher Bär liest jede Aufgabe vor, lobt, tröstet und erklärt – so kann auch ein Kind, das noch nicht lesen kann, ganz allein spielen.</p></div></div>
 <section class="sec"><div class="wrap"><h2>So sieht es aus</h2>
 <div class="carousel" aria-roledescription="carousel" aria-label="So sieht es aus">
@@ -141,7 +143,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <div class="card wide"><h3><i style="background:#F2B33D"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Kostenlos testen</h3>
 <p>Spiel kostenlos bis zum ersten erreichten Wochenziel, höchstens 7 Runden. Danach schaltest du das ganze Spiel mit einem einmaligen Kauf frei – ohne Abo, für immer.</p></div>
 </div>
-<p style="text-align:center;margin:2.2rem 0 0"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=de"><img src="img/play-de.png" width="239" height="71" alt="Jetzt bei Google Play"></a></p></div></section>
+<div style="margin:2.2rem 0 0"><div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=de"><img src="img/play-de.png" width="239" height="71" alt="Jetzt bei Google Play"></a><span class="soon">Bald im App Store</span></div></div></div></section>
 </div>
 <div class="L" data-l="en" lang="en"><span data-title="Math Bear: Math for Kids" hidden></span>
 <section class="hero"><svg class="sky sun" viewBox="0 0 220 220" aria-hidden="true"><circle class="glow" cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle class="core" cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
@@ -152,7 +154,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Math Bear</h1><p>Kids learn numbers and math with a friendly bear – no ads, works offline.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
-<a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=en"><img src="img/play-en.png" width="239" height="71" alt="Get it on Google Play"></a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=en"><img src="img/play-en.png" width="239" height="71" alt="Get it on Google Play"></a><span class="soon">Coming soon to the App Store</span></div></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
 <div class="ground"><div class="wrap"><p class="intro">Math Bear gets children aged 3 to 8 excited about numbers. A friendly bear reads every task aloud, cheers, comforts and explains – so even a child who can't read yet can play all alone.</p></div></div>
 <section class="sec"><div class="wrap"><h2>Take a look</h2>
 <div class="carousel" aria-roledescription="carousel" aria-label="Take a look">
@@ -173,7 +175,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <div class="card wide"><h3><i style="background:#F2B33D"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Try it for free</h3>
 <p>Play for free until the first weekly goal is reached, for up to 7 rounds. Then unlock the whole game with a single one-time purchase – no subscription, forever.</p></div>
 </div>
-<p style="text-align:center;margin:2.2rem 0 0"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=en"><img src="img/play-en.png" width="239" height="71" alt="Get it on Google Play"></a></p></div></section>
+<div style="margin:2.2rem 0 0"><div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=en"><img src="img/play-en.png" width="239" height="71" alt="Get it on Google Play"></a><span class="soon">Coming soon to the App Store</span></div></div></div></section>
 </div>
 <div class="L" data-l="es" lang="es"><span data-title="Oso Matemático para niños" hidden></span>
 <section class="hero"><svg class="sky sun" viewBox="0 0 220 220" aria-hidden="true"><circle class="glow" cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle class="core" cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
@@ -184,7 +186,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Oso Matemático</h1><p>Aprende a contar y hacer cuentas con un oso simpático, sin anuncios.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
-<a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=es"><img src="img/play-es.png" width="239" height="71" alt="Disponible en Google Play"></a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=es"><img src="img/play-es.png" width="239" height="71" alt="Disponible en Google Play"></a><span class="soon">Próximamente en el App Store</span></div></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
 <div class="ground"><div class="wrap"><p class="intro">Oso Matemático despierta en niños y niñas de 3 a 8 años las ganas de jugar con los números. Un oso simpático lee cada ejercicio en voz alta, anima, consuela y explica, así que incluso quien aún no sabe leer puede jugar solo.</p></div></div>
 <section class="sec"><div class="wrap"><h2>Así se ve</h2>
 <div class="carousel" aria-roledescription="carousel" aria-label="Así se ve">
@@ -205,7 +207,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <div class="card wide"><h3><i style="background:#F2B33D"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Pruébala gratis</h3>
 <p>Juega gratis hasta alcanzar el primer objetivo semanal, como máximo 7 rondas. Después desbloquea el juego completo con una única compra, sin suscripción y para siempre.</p></div>
 </div>
-<p style="text-align:center;margin:2.2rem 0 0"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=es"><img src="img/play-es.png" width="239" height="71" alt="Disponible en Google Play"></a></p></div></section>
+<div style="margin:2.2rem 0 0"><div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=es"><img src="img/play-es.png" width="239" height="71" alt="Disponible en Google Play"></a><span class="soon">Próximamente en el App Store</span></div></div></div></section>
 </div>
 <div class="L" data-l="it" lang="it"><span data-title="Orso Matematico per bambini" hidden></span>
 <section class="hero"><svg class="sky sun" viewBox="0 0 220 220" aria-hidden="true"><circle class="glow" cx="110" cy="110" r="100" fill="#FFC93C" opacity=".25"/><circle class="core" cx="110" cy="110" r="70" fill="#FFC93C"/></svg>
@@ -216,7 +218,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <div class="birds" aria-hidden="true"></div>
 <div class="wrap"><div class="bubble"><h1>Orso Matematico</h1><p>Impara a contare e fare i conti con un orso simpatico, senza pubblicità.</p></div>
 <svg class="bear" viewBox="0 0 120 120" aria-hidden="true"><use href="#bear"/></svg>
-<a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=it"><img src="img/play-it.png" width="239" height="71" alt="Disponibile su Google Play"></a></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
+<div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=it"><img src="img/play-it.png" width="239" height="71" alt="Disponibile su Google Play"></a><span class="soon">Presto su App Store</span></div></div><svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 480 20 720 60s480 60 720 0v100H0z" fill="#9DDB88"/><path d="M0 110c300-40 600-30 900 0s400 20 540-10v60H0z" fill="#6CC46A"/></svg></section>
 <div class="ground"><div class="wrap"><p class="intro">Orso Matematico fa venire voglia di numeri a bambine e bambini dai 3 agli 8 anni. Un orso simpatico legge ad alta voce ogni esercizio, incoraggia, consola e spiega: così anche chi non sa ancora leggere può giocare da solo.</p></div></div>
 <section class="sec"><div class="wrap"><h2>Ecco come appare</h2>
 <div class="carousel" aria-roledescription="carousel" aria-label="Ecco come appare">
@@ -237,7 +239,7 @@ addEventListener('hashchange',()=>{if(pick()!==h.lang){scrollTo(0,0);location.re
 <div class="card wide"><h3><i style="background:#F2B33D"><svg viewBox="0 0 24 24"><path d="M5 9h14v11H5zM3 6h18v3H3zM12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/></svg></i>Provala gratis</h3>
 <p>Gioca gratis fino al primo obiettivo settimanale raggiunto, al massimo 7 partite. Poi sblocca il gioco completo con un unico acquisto, senza abbonamento e per sempre.</p></div>
 </div>
-<p style="text-align:center;margin:2.2rem 0 0"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=it"><img src="img/play-it.png" width="239" height="71" alt="Disponibile su Google Play"></a></p></div></section>
+<div style="margin:2.2rem 0 0"><div class="stores"><a class="badge" href="https://play.google.com/store/apps/details?id=de.rechenbaer.app&amp;hl=it"><img src="img/play-it.png" width="239" height="71" alt="Disponibile su Google Play"></a><span class="soon">Presto su App Store</span></div></div></div></section>
 </div><div style="height:3rem"></div><script>document.querySelectorAll('.carousel').forEach((c)=>{
 const t=c.querySelector('.shots'),n=t.children.length,d=[...c.querySelectorAll('.dots button')];
 const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
